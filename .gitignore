@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+paysim_data/*.csv
+lake/
+*.duckdb
+__pycache__/
+*.pyc
