@@ -23,10 +23,10 @@ tests/
 - Row count must equal the CSV (6,362,620).
 
 **Silver: `silver.transactions`.** One clean row per transaction. **Nothing is dropped, only flagged** (dropping the 16 zero-amount fraud rows would hide fraud).
-- `txn_id` (surrogate from `_row_num`), snake_case names (`orig_balance_before`, `orig_balance_after`, `dest_balance_before`, `dest_balance_after`, `is_fraud`, `is_flagged`).
+- `txn_id` (surrogate from `_row_num`), snake_case names (`sender_account_id`, `receiver_account_id`, `sender_balance_before_txn`, `sender_balance_after_txn`, `receiver_balance_before_txn`, `receiver_balance_after_txn`, `is_fraud`, `is_flagged`).
 - Correct types: ints, `DECIMAL(18,2)` amounts, booleans for the flags.
-- Derived: `sim_day = (step-1)//24 + 1`, `hour_of_day = step % 24`, `is_night` (00–06), `dest_type` (C/M), `amount_band`, `drains_origin` (amount = origin balance), `orig_balance_error`, `dest_balance_error`, `is_cap_amount` (= 10M), `is_post_day17` (artifact marker).
-- DQ flags: `dq_zero_amount`, `dq_orig_balance_mismatch`, `dq_merchant_no_balance`.
+- Derived: `sim_day = (step-1)//24 + 1`, `hour_of_day = step % 24`, `is_night` (00–06), `dest_type` (C/M), `amount_band`, `drains_sender_balance` (amount = sender balance), `sender_balance_error`, `receiver_balance_error`, `is_cap_amount` (= 10M), `is_post_day17` (artifact marker).
+- DQ flags: `dq_zero_amount`, `dq_sender_balance_mismatch`, `dq_merchant_no_balance`.
 - `silver.dq_results`: check name, rows failed, % failed, run timestamp.
 
 **Gold: business-ready tables.**
