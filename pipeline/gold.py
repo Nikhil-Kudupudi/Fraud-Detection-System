@@ -165,6 +165,22 @@ def test_gold_tables():
     )
 
 
+GOLD_TABLES = [
+    "gold_fraud_by_type",
+    "gold_kpi_daily",
+    "gold_kpi_hourly_risk",
+    "gold_amount_band_profile",
+    "gold_fraud_patterns",
+    "gold_rule_performance",
+    "gold_dq_scorecard",
+]
+
+
+def write_gold_tables():
+    for table in GOLD_TABLES:
+        duckdb.sql(f"COPY {table} TO 'lake/gold/{table}.parquet' (FORMAT PARQUET)")
+
+
 def run_gold_pipeline():
     load_silver_transactions()
     build_fraud_by_type()
@@ -175,6 +191,7 @@ def run_gold_pipeline():
     build_rule_performance()
     build_dq_scorecard()
     test_gold_tables()
+    write_gold_tables()
     print("Gold pipeline completed successfully.")
 
 if __name__ == "__main__":

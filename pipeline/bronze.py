@@ -3,7 +3,7 @@ import duckdb
 def run_bronze_data():
 
     duckdb.sql("""
-        CREATE TABLE fraud_data AS
+        CREATE OR REPLACE TABLE fraud_data AS
         SELECT *,
             row_number() OVER () AS _row_num,
             'dataset.csv' AS _source_file,
