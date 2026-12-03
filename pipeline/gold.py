@@ -1,5 +1,12 @@
 import duckdb
 
+def load_silver_transactions():
+    duckdb.sql("""
+        CREATE OR REPLACE TABLE silver_transactions AS
+        SELECT * FROM read_parquet('lake/silver/transactions/*/*.parquet', hive_partitioning=true)
+    """)
+
+
 # T3.1 — gold.fraud_by_type (grain: type) — Q1, Q2, Q3
 def build_fraud_by_type():
     duckdb.sql("""
@@ -106,10 +113,10 @@ def build_rule_performance():
         CREATE OR REPLACE TABLE gold_rule_performance AS
         SELECT
             COUNT(*) AS total_txns,
-            COUNT(*) FILTER (is_fraud AND isFlaggedFraud) AS TP,
-            COUNT(*) FILTER (NOT is_fraud AND isFlaggedFraud) AS FP,
-            COUNT(*) FILTER (is_fraud AND NOT isFlaggedFraud) AS FN,
-            COUNT(*) FILTER (NOT is_fraud AND NOT isFlaggedFraud) AS TN
+            COUNT(*) FILTER (is_fraud AND is_flagged) AS TP,
+            COUNT(*) FILTER (NOT is_fraud AND is_flagged) AS FP,
+            COUNT(*) FILTER (is_fraud AND NOT is_flagged) AS FN,
+            COUNT(*) FILTER (NOT is_fraud AND NOT is_flagged) AS TN
         FROM silver_transactions
     """)
 
@@ -159,6 +166,7 @@ def test_gold_tables():
 
 
 def run_gold_pipeline():
+    load_silver_transactions()
     build_fraud_by_type()
     build_kpi_daily()
     build_kpi_hourly_risk()

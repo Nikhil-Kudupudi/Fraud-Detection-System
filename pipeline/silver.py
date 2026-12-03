@@ -28,6 +28,7 @@ def build_silver_transactions():
         CREATE OR REPLACE TABLE silver_transactions AS
         SELECT
             _row_num AS txn_id,
+            CAST(amount AS DECIMAL(18,2)) AS amount,
             CAST(oldbalanceOrg AS DECIMAL(18,2)) AS sender_balance_before_txn,
             CAST(newbalanceOrig AS DECIMAL(18,2)) AS sender_balance_after_txn,
             CAST(oldbalanceDest AS DECIMAL(18,2)) AS receiver_balance_before_txn,
@@ -55,7 +56,7 @@ def build_silver_transactions():
             amount = 0 AS dq_zero_amount,
             (oldbalanceOrg - amount) != newbalanceOrig AS dq_orig_balance_mismatch,
             LEFT(UPPER(TRIM(nameDest)), 1) = 'M' AND (oldbalanceDest != 0 OR newbalanceDest != 0) AS dq_merchant_no_balance,
-            * EXCLUDE (_row_num, oldbalanceOrg, newbalanceOrig, oldbalanceDest, newbalanceDest, nameOrig, nameDest, isFraud, isFlaggedFraud)
+            * EXCLUDE (_row_num, amount, oldbalanceOrg, newbalanceOrig, oldbalanceDest, newbalanceDest, nameOrig, nameDest, isFraud, isFlaggedFraud)
         FROM read_parquet('lake/bronze/transactions/', hive_partitioning=true)
     """)
 
