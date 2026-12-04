@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e8cb48c1863a357c202cfdc93b17b4f49df6b65deb01e85a13da81b341b1df4c",
+  "claims": [
+    {
+      "id": "claim_b920d3e952ba4903a60b070409fdb074",
+      "statement": "Silver tests hard-code dataset facts: 6,362,620 rows, 8,213 fraud rows, fraud only in TRANSFER/CASH_OUT, and 16 zero-amount rows, so a different CSV fails the run.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/silver.py#L67-L81",
+          "version": "repo-lines-v1:sha256:d3054017ff969ab2c69b3e0321996a5c538d6ff2fdd3094cebf25e0f1cea2d46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYmJmZmE5N2YxM2Y3ZTg5OGFlZDMyNTg3MGQ5N2ZmNDRkMjg0MzQ3NjY0NGEwMTc1Mjk0Y2UyN2EyMmE1YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYjY5OTQ0YzIzMzUxYmY4MDVlOWRlMWFmNTY4MjVmMGM0MTZjNjBhMTU1NjFjNzlhYmYwZjcwNTYyNTVlM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNTRhZjlkNjFmYTZlY2ZiMmYxMjQ1NDNiOWRkZWY5MmY5N2E4MjU5MmNlNzY2ZmNhMjI3NjRiNWYwNDYyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZTE3MzZkZmQ3ZWY1MmU5MWI3NjBhOWRmZDM4YmViMThjNzcyODY0MjZkNTY2NWU4NWEzOWFiNzhjZmY0ZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b0b31f4298e44e5827f1438a3e1d99b",
+      "statement": "The balance columns are affected by the fraud label (fraud was cancelled) and must not be used as detection features.",
+      "evidence": [
+        {
+          "resource": "repo://docs/business_questions.md#L26-L27",
+          "version": "repo-lines-v1:sha256:6200a98e9bdbde15df84789e38b6e5c329810a332bc0b34f734a63c67ba10517:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc5YTlkYTI2M2E2NDYzYWZkNzk4NGExMDcxZjNlYzVhYTMxZmE4YjA4YmU3ZDBkNWU3YjQ1MDE0MjA5YzNjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M2OWMyM2YwZDc5NTc0OTVkOGNhZGE2ZTk1ODIwYTEzZjU2MmQyY2U2YmRjMzA2ZGQ4MGM0ZjY5ZmU4ZDlhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFjNTNkYTlkMWY5NWI0Nzg2YTgwMDQxNGYwOTIyZjkxYzhkNjVjOWVmM2QxZWVkNzhiMTNmZTBlMjg1MTUwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJkNDYxZDBkNzZlMDRmZDYzMGNlMDhmN2MxZTAwY2JhNzYwNDBhY2IyMjc2NDA5NzRlYWQyNjY3ZGY2YWViZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4193591912b74f1ba93e02609cb4cfdf",
+      "statement": "Legit volume drops after simulated day 17 while fraud does not; gold_kpi_daily marks this with is_post_day17 and the dashboard captions the daily chart.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/app.py#L22-L27",
+          "version": "repo-lines-v1:sha256:fbba8d182d5dc96b2dd72630b437e68a8c7f36d4b34bb2a685c5c638215cc96f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmY2Q0NWEzY2MzMjU1ZTZkZmY2ZjM4OGY2ZjcyOGUxNGUxYjA2ODhkYWZhYmM4NGU4N2Q5MDQ5NDcyYjY2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdmNjlhNTA4NGEyNDRmODc4ODRmMjE4MzgzZWM4ODYzMTA5NzUwOGMxM2I4NDdkZWVkYmJjOTVkNTE3NGVhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBlNjMwZjkyOGNhNDk0N2FmZTg0MjRiYWY3YTc5MmZhMWM4YjhjMTJmZDZiZWJkM2FmNTRhM2NjMmM2OGNkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTU1YzU4MmJhZTBjZDFkMWViZGU3ODA2YTU5NWY0ZDk4NDBjNGRhZTU0OGJjOGRlNDUzOGY0ZDMxN2ZiNDBlYyJ9"
+        },
+        {
+          "resource": "repo://docs/business_questions.md#L23-L23",
+          "version": "repo-lines-v1:sha256:57e5cfe547d9e540ca9bfa3abb9dc395ede7da603b1fcf6658faff7e023b5e19:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdlNWNmZTU0N2Q5ZTU0MGNhOWJmYTNhYmI5ZGMzOTVlZGU3ZGE2MDNiMWZjZjY2NThmYWZmN2UwMjNiNWUxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdlNWNmZTU0N2Q5ZTU0MGNhOWJmYTNhYmI5ZGMzOTVlZGU3ZGE2MDNiMWZjZjY2NThmYWZmN2UwMjNiNWUxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWVhM2M5ODFlMTIwYTkyYjNkNzU5NTcwZmJmNWY1MmRiOWVmMmI1YWFmNzEwZmEzZGQwNjY4YWJiNmY0ZWRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU0NWZmYjA1OTNhMWE3ZmZjMTIzNWUxY2U2MzBjNGEyMzYzN2M4OGZiYmQxN2U2OWVjMGY1Y2MwZmE5MDQ5OCJ9"
+        },
+        {
+          "resource": "repo://pipeline/gold.py#L28-L43",
+          "version": "repo-lines-v1:sha256:713a8b59d767c76f3f4fcaea5a58d8c149505aa2e95b94560778a0b0d0fe690a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NTdkYzdlYjNlNTI4ZDE3ZjM1MGI1OTVjN2U2ZGZhNjM1ZmVmOGUwZWUyOWM0ZTg2NGQ5Zjk2YTViYzQwODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDhhZGVjMGRmNGY0MWUzZGVjN2QwZjc1YTUyNTNhZmE4Y2NiZGQwYTdkNzY5ZGY1NDA0NzQ2MzdjOGRmMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYTU5OTA5NGI4ODkxYjY4YTExMTEzNGZmMWI3ODc2ZWFmMzJmODdlODg0NjkxY2Y2ODZhNTM4NGYzMTZjYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYzRhYWFiZDk3MjQyOGJlMDUwY2Y3MGJiYWQwNmU3ODEzNzVjMjVhNDZiODBjZjk4YTM0MzVmOTlmNjc2ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e28033128b743399b6b13b26447471d",
+      "statement": "Gold counts transactions at exactly the 10,000,000 PaySim cap in the amount band profile and fraud patterns tables.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L64-L100",
+          "version": "repo-lines-v1:sha256:bd5147699b48f22d683f2dad0290ec3e3c060447d7ce2022b89485fa568a5933:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NzAzZmMzNDc3YmM5NzMxZjM3ODA2ZmU5ZGM4ZjAzM2Q2ZGE1MGI5YjBjZDU0NDVhOGM1MDZiZDEwMmNiMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDhhZGVjMGRmNGY0MWUzZGVjN2QwZjc1YTUyNTNhZmE4Y2NiZGQwYTdkNzY5ZGY1NDA0NzQ2MzdjOGRmMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZDMzY2RiODQ1ZjZhMzlhMzY5NWNmZWQ2MGUzNmY1OGQxZTQ5YWM2MWM3YjhlZGYxOTI3Mzg1MWRmNGYyNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmM2MyMjAyMzdhMDg3YmZjNjcyMDdhNjgwNmIxNmU1ZTg0OTM2Yzk5Mzg5NzZkZGE5ZTk0NTU5NzZjMThkMjEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}

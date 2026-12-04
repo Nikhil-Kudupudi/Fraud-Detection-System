@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:60dfa97d9adc3f063570504eb86c8486485012e124e099257e524945d3c7ab74",
+  "claims": [
+    {
+      "id": "claim_22974e0544224e09ab088132c842b972",
+      "statement": "run_all() runs bronze, silver and gold stages sequentially with no retry or partial-run logic.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/run_all.py#L5-L18",
+          "version": "repo-lines-v1:sha256:e61b173346c597d1fff3d3bee03772b70129a58d311ebc3c92e0f0addd5a9d53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZmY0MWQ5ZjI5N2I0Y2QwYWU2YzhlOGRmMTdmYmVlOTFiOWEwNmJlYzc2Y2FjNDI1YWZkMzg1ZDI1N2E5YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhOWI5MzZhNjI0ZjViODIwMGYwMDkyNmU4MmI1NzA2YWUyYjFkNmZiZTU2NjMwMWVhNjYyYzE1ZmIyNTNmYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwYmNlNTc1MTFmY2UxNjZmZWZjOGM1ODQwOTk2NTA5NTYyNGE0OWE2ZWE0NDQyZGEyZGIzNGZmZWNhYjA5M2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjOWJlOTRhODMzMzEyZmU5NGJlOWZiNjBmYmQ0OThhOTJhZTcyODgzNjU1YjZiZDMwYTk0MmRiNWNiN2E5ODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ad1f8fe88624194b1a7a135d77c19c4",
+      "statement": "Each stage reads the previous stage's Parquet output from lake/ rather than in-memory tables: silver reads lake/bronze/transactions with hive partitioning, and gold reloads silver_transactions from lake/silver/transactions.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L3-L7",
+          "version": "repo-lines-v1:sha256:99aebf3d92fdf7f1afd8f8c84e2f10a712d813a30d64936ee65a2931f74e0aa3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUyNjMxOWU1OTI3NjEwYjJjYjBhYTg4MWIzODU1MDRhMzBhNTc5MjkzZjAwZmVlZjEzM2Q1OWMxM2Y3ODA5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVkOGFkZWMwZGY0ZjQxZTNkZWM3ZDBmNzVhNTI1M2FmYThjY2JkZDBhN2Q3NjlkZjU0MDQ3NDYzN2M4ZGYwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNkNjllOGYwYTI1NzQwY2Y2YWZiNmIzOWJjNWI4MjEyYjQ5MzVmMGNjMWI4MmIwYjUzYjU2ZjQzYTBmZDE5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc5ZGY3ZTdlZjQ2NWNiOGMxN2JkZWFiMDlkNzQ0MDUzYmJkODExN2Q1OGY5OWFhZTA4NTUzMGFkNTRhNTQwOCJ9"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L60-L60",
+          "version": "repo-lines-v1:sha256:55d31e603567b591118cc2e9f74d0fd2c51d3da1e3e982035357518f05ad0d50:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVkMzFlNjAzNTY3YjU5MTExOGNjMmU5Zjc0ZDBmZDJjNTFkM2RhMWUzZTk4MjAzNTM1NzUxOGYwNWFkMGQ1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVkMzFlNjAzNTY3YjU5MTExOGNjMmU5Zjc0ZDBmZDJjNTFkM2RhMWUzZTk4MjAzNTM1NzUxOGYwNWFkMGQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE2NWM0MzcwODM2ZDZjYThkYjU0MzE5Y2NjY2YwZDE2ZTkyNTFiMjQzMDczYjY0ZDRmNmRhMmE2MjZlNjg1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI0MjVkMDNmMzc2MzE3MTM1ZDNlMjIyMzliMTI2YjAwMzRjNDRhNmQxM2Y3YTlkMDYxYjc2ZmNhZDU0ODZlYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4460a29ec0cc4293b374815f7f7fa9d4",
+      "statement": "Bronze and silver Parquet writes use COPY with OVERWRITE and tables are built with CREATE OR REPLACE TABLE AS SELECT, making reruns idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/bronze.py#L5-L14",
+          "version": "repo-lines-v1:sha256:f31aa8ed3f03c70fb6b1fc3d4fc2da0751342dd16864c91d6c6aaa73e6f09b70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYWVmNzcwNjY1M2QyY2ZlNzAyYWE3ZDM2ZjNmOGM4Yzg4ZDNmMTJiMWM3ZmUwYWYyNGIyNWU3NmFmZTRmMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MzdkNjk4MWI0ZDRiMTQ0ZDJkMGVlY2UxNzM2YzQxYzZkZDJjNjJiMTJlMTQ1YTIwOGQ3MjMyMDY3YWNkNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNmM3MDM1ODkxNmU1ZDM0YjkyYmJiOTc0NGVlOTQyMDhkMTgzMzEzNWRlYjZlYjY1MWQyMTJjMThiNWE2MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NTdhZTQ2ODMxZDlmNGIyY2JhYTBlODNjNzgxYzZlZWI1Mzg3ZDFjOTMyZjE3NzE1OGVmNzEyYTI3N2ViMDkifQ"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L84-L88",
+          "version": "repo-lines-v1:sha256:bc2e484a4f8f3509444855837c57e14a56167a9012091706a4ef4f97424139d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMxY2Q2MGQwZWYxY2I4YTc3N2E4MDJmNmU0ZTI0NjU5ZWMxZjExNDE1NmIwMGNjNWQ1OTc4NWUwYmZjMTk0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1ZmUwOWEzYzczYTg2MTRjYmRiYmZkMzdjMDFhNWI3MzVhMTQwZDI4MjczYzg0MTYwNzljNDg0OWVhNTM2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY4ZjYyZGNjNzA5MjZlOGI5MWYzNzU5MTgyMmNjYjc2ODhmOTNlNThjZDZlMzlkMjliMDQ0ZGRhMGY5MTViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzllZmVlNzRhZWE1MzZiMmE3YTM2MzY3ZjE5MjEwNWI2MTkyMjIyY2NmMTM0NDEzODI2NGFjMzFmNDEyNmQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1ed69f8b4f64043b5c143c22baeffd1",
+      "statement": "Silver column names diverge from the backlog contract: code uses drains_origin and dq_orig_balance_mismatch, while the contract names drains_sender_balance and dq_sender_balance_mismatch; no silver dq_results table is produced.",
+      "evidence": [
+        {
+          "resource": "repo://docs/backlog.md#L28-L35",
+          "version": "repo-lines-v1:sha256:def20a906921b40216d37119e737f8ab2377736c1e2bb2fd4192296e567bd754:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAzMzRmMmU5MWEwZWJjMzhiNmRkYzU3NTFkY2FjMWVhNDE3ODE1NGNlMDcxODIwYTA5YWI4NDFhMTU0ODgzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcwMmY0Y2NmYjkzMzY0ZmQxMjk4MTUyN2IwNmFjMTQ4ZGYwODY3Y2VmMmU4MDU5M2ViNDc3MWIxZWQzMTQxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTMxN2Y2MDk0NTg3NTM3MGJmYjUzOGE2NjY1NDBjNzI1NmU5OWE2NzNiNTE0ZDkxMjA2YmY4MzQyOWM3MzEwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2YyZjViN2M0OThjZjBjZGU3ZmVlZjA1OTJiYjk1MDUxMzhkM2QzZTQ5ZjEyM2MxZDliZmFhYmUzNDRlYjA5NCJ9"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L26-L61",
+          "version": "repo-lines-v1:sha256:0284b7a41d1a7ab1a7e25f8d9846a5864f086ad811923a2594f7145dc71a7e92:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZmVjY2UzNDgzNjU4OGZiYzc3NDdiNzAxMjZhNTQ0MTMxYTU3MzUwMWVhZTllYmMyOWE0MGIwMmY5ODY4Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZDVmZjA2YjhlNGYyOWEwMGQ5ZjM1ZGJiN2E3MDAwYzc4YjIzZWVlNThkZWZjMGVhNTM3MmRmMzNiZGQyNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlOTcwYjRjNWRhYjRiMmZjYmJjYjE1MGFjMzMxZTFmNWU0NDQzY2JlZThmNmM0NmFmNmNjYTI4MzU5YzkxZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMDZhMzEyOTI5YTU3N2NmOTY4ODhjODgzZWE1N2UzMDNmMGU3MDkzOWE3YWQ2NzQyNjZjMDA2MTZhYzM1OWYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}

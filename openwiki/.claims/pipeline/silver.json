@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:50088aa58feebe87e0932aecf131c766e05ae5578ccbb978f14ef051141d03cc",
+  "claims": [
+    {
+      "id": "claim_2fa7d133dbfd4b7fbfb6430ec01afdbf",
+      "statement": "run_silver_pipeline builds silver_transactions, runs its tests, and only then writes Parquet partitioned by sim_day with OVERWRITE.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/silver.py#L84-L88",
+          "version": "repo-lines-v1:sha256:bc2e484a4f8f3509444855837c57e14a56167a9012091706a4ef4f97424139d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMxY2Q2MGQwZWYxY2I4YTc3N2E4MDJmNmU0ZTI0NjU5ZWMxZjExNDE1NmIwMGNjNWQ1OTc4NWUwYmZjMTk0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1ZmUwOWEzYzczYTg2MTRjYmRiYmZkMzdjMDFhNWI3MzVhMTQwZDI4MjczYzg0MTYwNzljNDg0OWVhNTM2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY4ZjYyZGNjNzA5MjZlOGI5MWYzNzU5MTgyMmNjYjc2ODhmOTNlNThjZDZlMzlkMjliMDQ0ZGRhMGY5MTViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzllZmVlNzRhZWE1MzZiMmE3YTM2MzY3ZjE5MjEwNWI2MTkyMjIyY2NmMTM0NDEzODI2NGFjMzFmNDEyNmQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fc3c30e4d0a401498df115b7f635c9f",
+      "statement": "Silver casts amount and the four balance columns to DECIMAL(18,2), renames them to sender/receiver names, and casts isFlaggedFraud to BOOLEAN while is_fraud is taken uncast from the bronze hive partition key.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/silver.py#L28-L39",
+          "version": "repo-lines-v1:sha256:2f3ef11782e40f0211aafddc54e5a7481911ce2f6e85f040fb53936c4fe8f05f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNjM4MjNkMTIwYzdlNGIxMDNjOTY2ZjBjMDU1MTIxNjgyNTNmNjQzZDdjODE3OTU3MWVjNGQ2MzgxMWVkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZGQ4NDJlMjVhMjU4YzQ3Yjg1ZmQxNDk1M2RlZDFhZDg4MDEzMjgwMGQ0ZmNhZDFiYjc3MWMxZDM1N2JiZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1YWIwMzFlYzQ3Mzc4OGQxNmI1YjAxMWUzNDliOGVhODg2ZjYyMGU2ZTYzYWI0NWVmZGQ4ZGY5NTk3ZTYwZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzNzNiMzg0YjE4YzViYjZiMjE5OGUwMDBjNmU5Y2E3MzhhYTU1MWU4NDgzOWZlMDM4YWM3NDE0YTcyNGQ0MTgifQ"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L60-L60",
+          "version": "repo-lines-v1:sha256:55d31e603567b591118cc2e9f74d0fd2c51d3da1e3e982035357518f05ad0d50:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVkMzFlNjAzNTY3YjU5MTExOGNjMmU5Zjc0ZDBmZDJjNTFkM2RhMWUzZTk4MjAzNTM1NzUxOGYwNWFkMGQ1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVkMzFlNjAzNTY3YjU5MTExOGNjMmU5Zjc0ZDBmZDJjNTFkM2RhMWUzZTk4MjAzNTM1NzUxOGYwNWFkMGQ1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE2NWM0MzcwODM2ZDZjYThkYjU0MzE5Y2NjY2YwZDE2ZTkyNTFiMjQzMDczYjY0ZDRmNmRhMmE2MjZlNjg1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI0MjVkMDNmMzc2MzE3MTM1ZDNlMjIyMzliMTI2YjAwMzRjNDRhNmQxM2Y3YTlkMDYxYjc2ZmNhZDU0ODZlYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a54096524e44701bce9c1f43c37d31d",
+      "statement": "Silver derives sim_day as (step-1)//24+1, hour_of_day as step mod 24, and is_night for hours 0-6 inclusive.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/silver.py#L40-L42",
+          "version": "repo-lines-v1:sha256:1373b384b18c5bb6b2198e000c6e9ca738aa551e84839fe038ac7414a724d418:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU2N2Y5OGRlMTJhMjBhZTAyZjg3YWIwMGM4M2ZiMTIwYzY2NTE2YThmNmRiNGVjMjBiZDNlNmViM2RjNDdmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNjY2UyMjgzYjNlNTVmMGNiMjYwZTJkNDcwMWJmYzExNzVlN2I5NzM0ODI3ZjZkMGUwNjE2ODg1YTkxYTczNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWNmMDA0MDY1MzExYmU0ZWFhMWE4YTM3MTIyZTM2MWVjZjVkZTI4OWJhNzNiNDdiOTA3ZWUzNjA5YmVlOWM2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjFhODk5NjljMGQzMjFiNjc3NDQxYjg3YWFlMTk1ZGU1Zjk3YjQwZGFmN2M2YjAxM2ZjODc1ZmY5YzU4NGUyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e41156c3fbb425f8146c0057c46d10f",
+      "statement": "daily_cap_amount is the maximum amount within each sim_day computed by a window function, not a fixed 10M constant.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/silver.py#L52-L53",
+          "version": "repo-lines-v1:sha256:f1b9697001af14c3bf73aa0f74c72d8c627706098f8d2fe6d7a017ff02e36535:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY1MWM1YTdiZTdkODk0ZWQ2MzRjNmFmZGFkNTUyNjU4MDQ4N2E0ZTE4NDQ3ZDQxOWZlZWU5NWFmODhiYjRiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE2YjdkMTdmZGZkNGRmOGUzMzIxMzZhYWQ5YTdlYWVjMWM2Njg2MzBjOWIwY2Q2NjA0YWViODJkNWJkY2I4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFlZGE1MWYzY2RkNDQ5NDFjMDE1NTI4YTZiMzZjNmZiYjI3YzE1NjhkYTg0ODQ0OTc2MDM1NDQ0ZGI3ZTc5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM2ZjU1ZDM3MDg1NjQwMmMwYzg0NzM1NjIwYmZkNTNlMDY5YzVjYWZlNjZhZTA1MGI3NWQzZTFmNmQyNGI2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9edf6af533f4472fbb927116bc9d2290",
+      "statement": "Silver flags but never drops rows, adding dq_zero_amount, dq_orig_balance_mismatch and dq_merchant_no_balance columns.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/silver.py#L56-L59",
+          "version": "repo-lines-v1:sha256:2cc73c7cae2981fa01794eab19dcda5ce740170b97be242cebdf1d49824e2ff1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk4MmQwZWJkN2FiNWFjNjY5NTkxMTJkOTJhZTFlMjk2ZmFlZWNlZjlkYjJjZGYwNTBkNDZkZTYyNTNhZjlhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjlmYjE3Y2UzZTAyYjQ4MzE3YTZhMTdiZTAwMjIxYmIzOWQ3OTM2MWYxMDMwZjM1YWRkYjZlM2UxNDhiODg1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODczNTE1ZTlhNGIzYjE2YjE2YWRkMTBlZTNkNmZiNjY1NjBiMzY0MzY3MTFhNzAyZDBjYmI1YTNjN2FlNjZmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2EzYjNiMmFmYjRkZmVjMzQwOWFkY2ViNTY1MTAyOTJmMmIxYjRmMTVjZGZkY2NkYjcxODhkNzllMDI4YTUwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d222d960ed64324824ce2073f4ab5ed",
+      "statement": "Silver does not produce the backlog's is_cap_amount, is_post_day17 or silver.dq_results outputs.",
+      "evidence": [
+        {
+          "resource": "repo://docs/backlog.md#L32-L35",
+          "version": "repo-lines-v1:sha256:1ebc01672b0e7c18399f6f87dddb64f99f174eedd444f45ece2041c0afc5ddf4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VkMDA4YjIzMTJiOGE1ZTM3YTVmZWQ2NzUyYWExNjUzNjZlZjgwNjVlMjRjMDQyMWU4ZGZhMGU4MjlhMmZhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcwMmY0Y2NmYjkzMzY0ZmQxMjk4MTUyN2IwNmFjMTQ4ZGYwODY3Y2VmMmU4MDU5M2ViNDc3MWIxZWQzMTQxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTYzNGFkZDY0NTQ1YjIzYjAyNmE5N2I1YjE2ZWE5ZTg2YzRjZmIwNTAyNTM4Yzc2MDJkMzc4NzIzNjQ5MDAxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2YyZjViN2M0OThjZjBjZGU3ZmVlZjA1OTJiYjk1MDUxMzhkM2QzZTQ5ZjEyM2MxZDliZmFhYmUzNDRlYjA5NCJ9"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L26-L63",
+          "version": "repo-lines-v1:sha256:f49ef990378cdc793a95aa716b88888d6346a09a96f41be7615f61d44dc0526d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZmVjY2UzNDgzNjU4OGZiYzc3NDdiNzAxMjZhNTQ0MTMxYTU3MzUwMWVhZTllYmMyOWE0MGIwMmY5ODY4Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZTA4YjdkZTkzZjA0NTQyODk3YzJjZTM4NTk2ZWY4NTBmYjc4YzU1NGQ1Nzc0MDAzNDEwZWNkOWExMDI4MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlOTcwYjRjNWRhYjRiMmZjYmJjYjE1MGFjMzMxZTFmNWU0NDQzY2JlZThmNmM0NmFmNmNjYTI4MzU5YzkxZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNTRhZjlkNjFmYTZlY2ZiMmYxMjQ1NDNiOWRkZWY5MmY5N2E4MjU5MmNlNzY2ZmNhMjI3NjRiNWYwNDYyMWIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}
