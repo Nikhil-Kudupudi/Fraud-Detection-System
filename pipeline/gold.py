@@ -106,18 +106,36 @@ def build_fraud_patterns():
 #         + amount band) — how many true frauds does each one catch (TP), how many
 #         false alarms does it raise (FP), how much fraud does it miss (FN), and
 #         what's the precision/recall/alert-volume tradeoff for each?
-# shortcut: only the isFlaggedFraud rule is scored, no rule_name grain yet, no TRANSFER>200k
-# or candidate rules, no precision/recall/value caught-missed — extend with UNION ALL per rule
+RULES = {
+    "existing_flag": "is_flagged",
+    "transfer_over_200k": "type = 'TRANSFER' AND amount > 200000",
+    "risky_type_night": "type IN ('TRANSFER', 'CASH_OUT') AND is_night",
+    "risky_type_over_100k": "type IN ('TRANSFER', 'CASH_OUT') AND amount >= 100000",
+}
+
+
 def build_rule_performance():
-    duckdb.sql("""
-        CREATE OR REPLACE TABLE gold_rule_performance AS
+    union = " UNION ALL ".join(
+        f"""
         SELECT
+            '{name}' AS rule_name,
             COUNT(*) AS total_txns,
-            COUNT(*) FILTER (is_fraud AND is_flagged) AS TP,
-            COUNT(*) FILTER (NOT is_fraud AND is_flagged) AS FP,
-            COUNT(*) FILTER (is_fraud AND NOT is_flagged) AS FN,
-            COUNT(*) FILTER (NOT is_fraud AND NOT is_flagged) AS TN
-        FROM silver_transactions
+            COUNT(*) FILTER (is_fraud AND ({rule})) AS TP,
+            COUNT(*) FILTER (NOT is_fraud AND ({rule})) AS FP,
+            COUNT(*) FILTER (is_fraud AND NOT ({rule})) AS FN,
+            COUNT(*) FILTER (NOT is_fraud AND NOT ({rule})) AS TN,
+            IFNULL(SUM(amount) FILTER (is_fraud AND ({rule})), 0) AS fraud_value_caught,
+            IFNULL(SUM(amount) FILTER (is_fraud AND NOT ({rule})), 0) AS fraud_value_missed
+        FROM silver_transactions"""
+        for name, rule in RULES.items()
+    )
+    duckdb.sql(f"""
+        CREATE OR REPLACE TABLE gold_rule_performance AS
+        SELECT *,
+            TP / NULLIF(TP + FP, 0) AS precision,
+            TP / NULLIF(TP + FN, 0) AS recall,
+            TP + FP AS alert_count
+        FROM ({union})
     """)
 
 
@@ -129,7 +147,11 @@ def build_dq_scorecard():
     duckdb.sql("""
         CREATE OR REPLACE TABLE gold_dq_scorecard AS
         SELECT
+            (SELECT count(*) FROM read_parquet('lake/bronze/transactions/', hive_partitioning=true)) AS bronze_rows,
+            count(*) AS silver_rows,
+            (SELECT count(*) FROM read_parquet('lake/bronze/transactions/', hive_partitioning=true)) - count(*) AS rows_missing_in_silver,
             count(*) AS total_txns,
+            count(*) FILTER (dq_zero_amount OR dq_orig_balance_mismatch OR dq_merchant_no_balance) AS flagged_any_count,
             count(*) FILTER (amount = 0) AS zero_amount_count,
             count(*) FILTER (amount = 0) / count(*) AS zero_amount_share,
             count(*) FILTER (dq_orig_balance_mismatch) AS orig_balance_mismatch_count,
