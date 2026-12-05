@@ -75,9 +75,10 @@ Backlog → Ready → In progress → Review → Done
 | 3 | Gold aggregates for all MVP questions | E3 | In progress |
 | 4 | **MVP demo:** dashboard answers Q1–Q10, Q12, Q13; README and run logging | E4, E5 | In progress |
 | 5 | Rule cost model (Q11) and fraud-pair reconstruction (Q15) | E6, E7 | Next |
-| 6 | Simulated continuous data: incremental loads by `step` with a watermark table | E8 | Next |
+| 6 | Streaming simulation: replay producer, micro-batch ingest, watermark table | E8 | Next |
 | 7 | Orchestration (Dagster/Prefect or dbt-duckdb) and tests in CI | E9 | Next |
-| 8+ | Data science: leakage-safe feature table, baseline models, artifact sensitivity | E10–E12 | Later |
+| 8 | Data science: leakage-safe feature table, baseline models, artifact sensitivity | E10–E12 | Later |
+| 9 | AI engineering: real-time scoring on the stream, model monitoring, LLM analyst over gold | E13–E15 | Later |
 
 BLOCKED items (X1–X6) stay parked and are reported to stakeholders as "needs more data".
 

@@ -92,13 +92,16 @@ tests/                             # ⬜ not created: checks currently live as t
 ## Queue: NEXT (after the MVP demo)
 - **E6 Rule cost model (Q11):** parameters for investigation cost and loss per missed fraud, a `gold.rule_cost_curve`, and a dashboard slider.
 - **E7 Fraud pair reconstruction (Q15):** match TRANSFER→CASH_OUT on step + amount, then `gold.fraud_pairs` with match confidence.
-- **E8 Incremental loads:** process by `step` range (simulate hourly arrivals), with a watermark table.
+- **E8 Streaming simulation:** a replay producer reads the CSV and emits one `step` (simulated hour) at a time as micro-batch files into a landing folder, at a configurable speed. Bronze ingests only new files, silver and gold process only new `step` ranges, tracked in a watermark table. The dashboard refreshes as data arrives.
 - **E9 Orchestration:** wrap the layers as Dagster/Prefect assets, or dbt-duckdb models with dbt tests.
 
 ## Queue: LATER (data science phase)
 - **E10 ML feature table (Q14):** `gold.ml_features` with leakage-safe features only (type, amount, hour, dest_type, amount_band). Balance columns are excluded.
 - **E11 Baseline model:** logistic regression and gradient boosting, split by time (train days 1–20, test 21–31), PR-AUC as the metric.
 - **E12 Artifact sensitivity (Q16):** evaluate on days ≤ 17 vs after day 17.
+- **E13 Real-time scoring:** load the baseline model, score each micro-batch from E8, write `gold.scored_transactions` (score, alert yes/no), and show alerts live on the dashboard.
+- **E14 Model operations:** track experiments and model versions, monitor score and feature drift on the stream, and set a retrain trigger.
+- **E15 LLM analyst (AI engineering):** an assistant that answers questions over gold tables only (read-only SQL tool) and explains a flagged transaction in plain language. Evaluate it against Q1–Q13 answers with known results.
 
 ## Queue: BLOCKED (needs data the client doesn't have here)
 - X1 customer history · X2 mule networks · X3 geo/channel/device · X4 calendar seasonality · X5 recoveries · X6 detection latency.
