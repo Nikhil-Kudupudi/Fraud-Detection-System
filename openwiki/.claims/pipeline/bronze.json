@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cc5a934ca8e7447db6b99a30564d435bee813f8157b64a6184a6da9104d2f9b1",
+  "claims": [
+    {
+      "id": "claim_f6f67354e7a84b29be6ebaa1db67964e",
+      "statement": "Bronze keeps all source CSV columns unchanged and adds lineage columns _row_num, _source_file and ingested_at_source (current date string).",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/bronze.py#L5-L12",
+          "version": "repo-lines-v1:sha256:8186cefa79fab08f39089ae81daec6a1917a6814de10824a09b61c3197b66251:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZhZWY3NzA2NjUzZDJjZmU3MDJhYTdkMzZmM2Y4YzhjODhkM2YxMmIxYzdmZTBhZjI0YjI1ZTc2YWZlNGYwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkNWZmMDZiOGU0ZjI5YTAwZDlmMzVkYmI3YTcwMDBjNzhiMjNlZWU1OGRlZmMwZWE1MzcyZGYzM2JkZDI0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2E2YzcwMzU4OTE2ZTVkMzRiOTJiYmI5NzQ0ZWU5NDIwOGQxODMzMTM1ZGViNmViNjUxZDIxMmMxOGI1YTYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFmMDdlNzg3OGE2OTA3Yzc4YmUwNmE3YzhmODcwMzhlNWViMzc2Njc3ZDkzMzAyNGVjNzI4MDQ3MmY2M2Q2YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7898ee226403488f8918809145f95d9c",
+      "statement": "Bronze writes Parquet to lake/bronze/transactions partitioned by ingested_at_source, type and isFraud, overwriting previous output.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/bronze.py#L14-L14",
+          "version": "repo-lines-v1:sha256:9737d6981b4d4b144d2d0eece1736c41c6dd2c62b12e145a208d7232067acd60:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTczN2Q2OTgxYjRkNGIxNDRkMmQwZWVjZTE3MzZjNDFjNmRkMmM2MmIxMmUxNDVhMjA4ZDcyMzIwNjdhY2Q2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTczN2Q2OTgxYjRkNGIxNDRkMmQwZWVjZTE3MzZjNDFjNmRkMmM2MmIxMmUxNDVhMjA4ZDcyMzIwNjdhY2Q2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjBkOTZjY2M0NDcyMGM1ZWRmM2MxZDY4MzE2MGE3MWQ0MzE2NmU3YWEyNzhkNzU0MjU4NDY5ZDIyZThjYTI1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY1N2FlNDY4MzFkOWY0YjJjYmFhMGU4M2M3ODFjNmVlYjUzODdkMWM5MzJmMTc3MTU4ZWY3MTJhMjc3ZWIwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8e6559a0a204d84a7edcdf5e963adfa",
+      "statement": "_row_num is produced by row_number() OVER () without ORDER BY, so it follows scan order rather than a defined sort.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/bronze.py#L8-L8",
+          "version": "repo-lines-v1:sha256:1ed705956691784e8b903b2787267ea41f73bc11b0350c4d7c00fb9cc93cf289:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVkNzA1OTU2NjkxNzg0ZThiOTAzYjI3ODcyNjdlYTQxZjczYmMxMWIwMzUwYzRkN2MwMGZiOWNjOTNjZjI4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVkNzA1OTU2NjkxNzg0ZThiOTAzYjI3ODcyNjdlYTQxZjczYmMxMWIwMzUwYzRkN2MwMGZiOWNjOTNjZjI4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAxODViZmQ5NTFlNGM2N2Q3YjZiODI0NGVkNDk0MGM4MzQ4MjAwYmQ2YmFmODY1MDJhZmRjMjg0M2M4MjQwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjlmMDU2ODEyYWU0NjRiYjY0MTY3ZDkzNTc0ZTcyMTkwOGYyNmQzM2Y1OTY3ODRjOTc2MGYyYzI2ZmE1MzJlYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/medallion-pipeline.md": {
+      "pageVersion": "sha256:60dfa97d9adc3f063570504eb86c8486485012e124e099257e524945d3c7ab74",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/concepts/paysim-data.md": {
+      "pageVersion": "sha256:e8cb48c1863a357c202cfdc93b17b4f49df6b65deb01e85a13da81b341b1df4c",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/dashboard/streamlit-dashboard.md": {
+      "pageVersion": "sha256:31bc4c488155f447a9362561bd1cc79315776b39e21e6ca6931d2f171acd21c7",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/operations/running-the-pipeline.md": {
+      "pageVersion": "sha256:9d894c6bcf387ab85dc4ed50cc753dcc3bdd8925e8850dbc2cbdff7b02e99d92",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/pipeline/bronze.md": {
+      "pageVersion": "sha256:cc5a934ca8e7447db6b99a30564d435bee813f8157b64a6184a6da9104d2f9b1",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/pipeline/gold.md": {
+      "pageVersion": "sha256:b85dcd7afb88d0d16e7af1aaaa2c108b461b164909941c1b655d8f0855897ee2",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/pipeline/silver.md": {
+      "pageVersion": "sha256:50088aa58feebe87e0932aecf131c766e05ae5578ccbb978f14ef051141d03cc",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:6127cd69968fd49f7c44c5c6b50c8fa9278ccca25350e899e335e9eb14804760",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    },
+    "/openwiki/testing/layer-checks.md": {
+      "pageVersion": "sha256:438f738ca09f6681614a8fb005f42cb0ea6b74d1fca18df8e0286acc07469b86",
+      "completedBy": "claude-code",
+      "completedRunId": "699e249a-8ad5-4088-81f1-c4cbadd5adc8",
+      "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
+      "sourceFingerprint": "sha256:b3e4d623b76023e4f5423161f37e8f152026796da88cabfc0c23b26d53493e40"
+    }
+  }
+}

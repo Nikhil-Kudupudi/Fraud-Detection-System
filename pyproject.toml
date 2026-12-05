@@ -6,4 +6,5 @@ dependencies = [
     "duckdb>=2.0.1",
     "duckdb-engine>=0.17.0",
     "jupysql>=0.11.1",
+    "streamlit>=1.68.0",
 ]

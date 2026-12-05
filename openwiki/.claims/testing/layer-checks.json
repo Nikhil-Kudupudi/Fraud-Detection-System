@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:438f738ca09f6681614a8fb005f42cb0ea6b74d1fca18df8e0286acc07469b86",
+  "claims": [
+    {
+      "id": "claim_315d87671da64a188cd504fdcb0839aa",
+      "statement": "Checks are inline assert functions called by the stage runners rather than a separate pytest suite.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L184-L195",
+          "version": "repo-lines-v1:sha256:ceb6d21a1c4084566863da729b23b9256442b591c4fc35280bd67f2368052da6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMmZlZDhhM2YwOTJmYjVmYzc2YTk1YzgxM2U2NTQ0NTM2Y2IwYzNjNmYxZWY5MjNjM2VlYjA3OGIyZDQwMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYjQzNzE2MGE4MDZkMTZlMjAxNDk3NjU4YzRlMDQyMTU3NzFjMjU5MDNlYjA3MmFkMjE2N2EzMWY1OThhNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NDU0NzExMzIyOThhYTVjZWFlZDYyNmVlOGMyNTgwYTI1Y2VmMmZhNWI2ZGMwNGEyY2U1OGFmOTYzNGYxOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZWUwODU1NjlkY2MxYjdlMzgyZWJiMWU0YjkzMTExNTIwNjMyOGIxZDgyZDFhMDU1ZmM5ZWJhZGE0ODNiYzMifQ"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L84-L88",
+          "version": "repo-lines-v1:sha256:bc2e484a4f8f3509444855837c57e14a56167a9012091706a4ef4f97424139d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMxY2Q2MGQwZWYxY2I4YTc3N2E4MDJmNmU0ZTI0NjU5ZWMxZjExNDE1NmIwMGNjNWQ1OTc4NWUwYmZjMTk0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1ZmUwOWEzYzczYTg2MTRjYmRiYmZkMzdjMDFhNWI3MzVhMTQwZDI4MjczYzg0MTYwNzljNDg0OWVhNTM2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY4ZjYyZGNjNzA5MjZlOGI5MWYzNzU5MTgyMmNjYjc2ODhmOTNlNThjZDZlMzlkMjliMDQ0ZGRhMGY5MTViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzllZmVlNzRhZWE1MzZiMmE3YTM2MzY3ZjE5MjEwNWI2MTkyMjIyY2NmMTM0NDEzODI2NGFjMzFmNDEyNmQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0393249a439145f9beaf425d19c74c95",
+      "statement": "test_gold_tables reconciles gold_fraud_by_type fraud_count and txn_value sums against silver fraud count and total amount using exact equality.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L144-L165",
+          "version": "repo-lines-v1:sha256:37eef62395aadd9410754de1518a173b33cc02c3f61b39d30143898b64954cd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZTM2YjIwMzRlNDc1ZDhhNWViNjAwZWQ1ODU1NzQzMzI4MTVjNmIzYzA2ODFkNzkwZjg2YjNjYmVhY2M5OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxNjA4MzU4MDc3NzdkYmUwNThiMjkxMmUyYzFlMjY0ZjZmMGIwNjc5Mzc3MDZkODFjZDQ0NTYzYmQ5NDI1ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NzA5MjQ3MDljNzM3ZTI4NDk2ODhiZjgxNWI2M2I5NjFjMzExMDAxNDAwYzAyOWQzNTYxMjQ5N2RhNjNlZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb98c751350641c38e223e6a08190023",
+      "statement": "Exact equality on value sums relies on silver casting amount to DECIMAL(18,2).",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L156-L165",
+          "version": "repo-lines-v1:sha256:ecd88af732eba1c68b92ee3f6e869804132e6283554d24fbc28c7a43492b1384:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViOTAzMWU1N2E5NWYwYjgyZDU4NmMyMmUyZmI5ZDYyM2RjYzZhNDY3NDZlOTIwMzdkMDhiYzFiMzc1YTljNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMzMwZDdkYjc0YzI2YWZjYjdlYjliZjNjZjI1YTgxMGQ4N2VhMmI5NzZkZGI4YmE3ODI5NmNmMzViMmM1NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NzA5MjQ3MDljNzM3ZTI4NDk2ODhiZjgxNWI2M2I5NjFjMzExMDAxNDAwYzAyOWQzNTYxMjQ5N2RhNjNlZmEifQ"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L29-L29",
+          "version": "repo-lines-v1:sha256:712df75b6d3d048b8337c94204253513fd8c50cfab58125384f6f8be0a9d2e16:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEyZGY3NWI2ZDNkMDQ4YjgzMzdjOTQyMDQyNTM1MTNmZDhjNTBjZmFiNTgxMjUzODRmNmY4YmUwYTlkMmUxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEyZGY3NWI2ZDNkMDQ4YjgzMzdjOTQyMDQyNTM1MTNmZDhjNTBjZmFiNTgxMjUzODRmNmY4YmUwYTlkMmUxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWMxMmJjNDEwZThiNzg0MjFiYjMwYWM0NDFjMTg2M2I5MjIxZDhjZThiZGY2ZGQ1NjU5Y2E3NTMwM2UyODJjNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJhYTA1Yzg1YmY0Y2RlMzBjMGI1NWY2OWQwMjY3NWQyMjQ0YzdhYmU5YzMzOGI1NmFlYWVjMmRkNzE0NzM0MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_865b1b754a294c8c99b7b31136889c43",
+      "statement": "Only gold_fraud_by_type is reconciled; the other gold tables have no checks.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L144-L165",
+          "version": "repo-lines-v1:sha256:37eef62395aadd9410754de1518a173b33cc02c3f61b39d30143898b64954cd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZTM2YjIwMzRlNDc1ZDhhNWViNjAwZWQ1ODU1NzQzMzI4MTVjNmIzYzA2ODFkNzkwZjg2YjNjYmVhY2M5OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxNjA4MzU4MDc3NzdkYmUwNThiMjkxMmUyYzFlMjY0ZjZmMGIwNjc5Mzc3MDZkODFjZDQ0NTYzYmQ5NDI1ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NzA5MjQ3MDljNzM3ZTI4NDk2ODhiZjgxNWI2M2I5NjFjMzExMDAxNDAwYzAyOWQzNTYxMjQ5N2RhNjNlZmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}

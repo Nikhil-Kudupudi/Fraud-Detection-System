@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:31bc4c488155f447a9362561bd1cc79315776b39e21e6ca6931d2f171acd21c7",
+  "claims": [
+    {
+      "id": "claim_341d9c49c7984889a4115ddd0512048f",
+      "statement": "The dashboard reads only gold Parquet files from lake/gold via a read(table) helper using a repo-root-relative path.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/app.py#L4-L7",
+          "version": "repo-lines-v1:sha256:3827b89a926699e94130de253af31d766a3edc93b40c5ef90372a870018a2d07:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU1NGY2ZjQ2MmE0OWQ2ZGU0N2JjN2U1ZmEwNjhkOTFkZGM5NzhhMzEzNTRhMTFkMzU1OGEyNTg2NWJlN2YxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRmMDY2M2ZlZWVkMDkwNzc5ZTFmYTYyMDRlNGI0NTRlYzdkZmE5ZGZkZWJhNjBlZWM3MTFhZmIzNjQwY2YxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFkZjJkYzg3ODMwM2MyNjhlYTVkMTk2MDBmNjBmZDNlMGRiM2JjZDljZTQ1MGRiYWQ3YjliY2RhY2M4Y2I3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQzMjgyMjUxMWJiNDI1Mjc3OTQwYmI1NjRmMjBhNGQ1YzEyZmI1NzIyZDY3ZTQyODg2MzNiNmIxMjU5NmU4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_33d7ce5dcd884850973b16b65763bef8",
+      "statement": "The dashboard has four tabs (Executive overview, When and how, Control effectiveness, Data quality) mapping to gold tables for Q1-Q10, Q12 and Q13.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/app.py#L12-L45",
+          "version": "repo-lines-v1:sha256:905412da939c5d89e4dc17054d817824ee063ce68360d458e0c4df27b018ed37:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNjg5ODQ3M2IwNzM2YjIwZWQ4ZGYyZGNjMmM5OGJlZjFhNWQ0ZDAyNGVjNDQ1MTgxYjI3YjM2Y2U1YzJjNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZmM2NTE0ZmY0NmYzYTExNTk3ZjI0ZTYyOWNmYzJmYzdhMThhMGQ5OGRjODRmNzVkYjUxNDgzM2Q3ZmE2ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyNDU0NmExMzY0ZDQ1YmQ5ZTAxMmM3OWJlM2JmZGE1OWFhZjBmZTY5YzM2Y2E3NTBlNDQ0MTE3ZDE0YWNiY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b54c9aa2e24542a099e19fbd0f62837c",
+      "statement": "The daily trend chart sums txn_count and fraud_count per sim_day in pandas, collapsing the per-type grain of gold_kpi_daily.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/app.py#L22-L27",
+          "version": "repo-lines-v1:sha256:fbba8d182d5dc96b2dd72630b437e68a8c7f36d4b34bb2a685c5c638215cc96f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmY2Q0NWEzY2MzMjU1ZTZkZmY2ZjM4OGY2ZjcyOGUxNGUxYjA2ODhkYWZhYmM4NGU4N2Q5MDQ5NDcyYjY2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdmNjlhNTA4NGEyNDRmODc4ODRmMjE4MzgzZWM4ODYzMTA5NzUwOGMxM2I4NDdkZWVkYmJjOTVkNTE3NGVhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBlNjMwZjkyOGNhNDk0N2FmZTg0MjRiYWY3YTc5MmZhMWM4YjhjMTJmZDZiZWJkM2FmNTRhM2NjMmM2OGNkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTU1YzU4MmJhZTBjZDFkMWViZGU3ODA2YTU5NWY0ZDk4NDBjNGRhZTU0OGJjOGRlNDUzOGY0ZDMxN2ZiNDBlYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}

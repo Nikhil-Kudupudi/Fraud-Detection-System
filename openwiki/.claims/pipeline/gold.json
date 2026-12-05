@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b85dcd7afb88d0d16e7af1aaaa2c108b461b164909941c1b655d8f0855897ee2",
+  "claims": [
+    {
+      "id": "claim_fd7f37c101014d98ab736f9157cefdb7",
+      "statement": "run_gold_pipeline reloads silver from Parquet, builds seven gold tables, runs reconciliation tests, then exports each table in GOLD_TABLES to lake/gold/<table>.parquet.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L168-L195",
+          "version": "repo-lines-v1:sha256:15330dfe061ad5a4dc0409f0e8412ba79a307f5f7f3f676c9f9f898e8d9d487d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3OTc5YzgxNWE1MTJmYTIyNmY0YmE4ZGJkYTg5OTQzYzZjMTgyZjIxYTE3YThiMTcwYjdhZGNhM2Y2YmE3ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYjQzNzE2MGE4MDZkMTZlMjAxNDk3NjU4YzRlMDQyMTU3NzFjMjU5MDNlYjA3MmFkMjE2N2EzMWY1OThhNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZWUwODU1NjlkY2MxYjdlMzgyZWJiMWU0YjkzMTExNTIwNjMyOGIxZDgyZDFhMDU1ZmM5ZWJhZGE0ODNiYzMifQ"
+        },
+        {
+          "resource": "repo://pipeline/gold.py#L3-L7",
+          "version": "repo-lines-v1:sha256:99aebf3d92fdf7f1afd8f8c84e2f10a712d813a30d64936ee65a2931f74e0aa3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzUyNjMxOWU1OTI3NjEwYjJjYjBhYTg4MWIzODU1MDRhMzBhNTc5MjkzZjAwZmVlZjEzM2Q1OWMxM2Y3ODA5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzVkOGFkZWMwZGY0ZjQxZTNkZWM3ZDBmNzVhNTI1M2FmYThjY2JkZDBhN2Q3NjlkZjU0MDQ3NDYzN2M4ZGYwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNkNjllOGYwYTI1NzQwY2Y2YWZiNmIzOWJjNWI4MjEyYjQ5MzVmMGNjMWI4MmIwYjUzYjU2ZjQzYTBmZDE5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc5ZGY3ZTdlZjQ2NWNiOGMxN2JkZWFiMDlkNzQ0MDUzYmJkODExN2Q1OGY5OWFhZTA4NTUzMGFkNTRhNTQwOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ccd824464454db8b5aeabb0b8a8aa91",
+      "statement": "gold_fraud_by_type is grained by transaction type and computes counts, values, fraud rate and value exposure ratio.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L11-L24",
+          "version": "repo-lines-v1:sha256:363674baeb04cfc1df2956cfbf8af15213daaca6cd2f858ddff65e3d2d10f2d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMDA1YWRiZGRjMDQ2MzExYjBlMzE3NmMyNTIxMTQxMjE5NjgzMDUxYWY4ZjVkOGYxYmY3Zjg3MGY0NzY4OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDhhZGVjMGRmNGY0MWUzZGVjN2QwZjc1YTUyNTNhZmE4Y2NiZGQwYTdkNzY5ZGY1NDA0NzQ2MzdjOGRmMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OWRmN2U3ZWY0NjVjYjhjMTdiZGVhYjA5ZDc0NDA1M2JiZDgxMTdkNThmOTlhYWUwODU1MzBhZDU0YTU0MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYTU5OTA5NGI4ODkxYjY4YTExMTEzNGZmMWI3ODc2ZWFmMzJmODdlODg0NjkxY2Y2ODZhNTM4NGYzMTZjYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33040bd3070b4ed3abd171fcbcb4ee75",
+      "statement": "gold_kpi_daily is grained by sim_day and type, derives is_post_day17 as sim_day > 17, and null-fills fraud_value to 0.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L28-L43",
+          "version": "repo-lines-v1:sha256:713a8b59d767c76f3f4fcaea5a58d8c149505aa2e95b94560778a0b0d0fe690a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NTdkYzdlYjNlNTI4ZDE3ZjM1MGI1OTVjN2U2ZGZhNjM1ZmVmOGUwZWUyOWM0ZTg2NGQ5Zjk2YTViYzQwODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDhhZGVjMGRmNGY0MWUzZGVjN2QwZjc1YTUyNTNhZmE4Y2NiZGQwYTdkNzY5ZGY1NDA0NzQ2MzdjOGRmMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYTU5OTA5NGI4ODkxYjY4YTExMTEzNGZmMWI3ODc2ZWFmMzJmODdlODg0NjkxY2Y2ODZhNTM4NGYzMTZjYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYzRhYWFiZDk3MjQyOGJlMDUwY2Y3MGJiYWQwNmU3ODEzNzVjMjVhNDZiODBjZjk4YTM0MzVmOTlmNjc2ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c4dd25e38c6b49cc93d9a549ec63a3b7",
+      "statement": "gold_rule_performance is a documented shortcut that scores only the isFlaggedFraud rule as a single TP/FP/FN/TN row, without per-rule grain or precision/recall.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L103-L121",
+          "version": "repo-lines-v1:sha256:e333b88a1dfe55ed4c900829990d11f0e522c6ff6172a364ef18c53fdb81c280:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDU1MzRjMzIyZWE3ZmMwY2YyNjdmYzU1MjU5OGE2ZDViNjI5MjQzNGM2ZjE5OGQ1YTYyNDUzZGVjODQzOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDhhZGVjMGRmNGY0MWUzZGVjN2QwZjc1YTUyNTNhZmE4Y2NiZGQwYTdkNzY5ZGY1NDA0NzQ2MzdjOGRmMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5MjQ5ZTkxM2M2M2MxY2Y2ZDA1NzM1ZjEwZWMyYzdiNjMyNDgwYjJmMmM1NDg2ZGY2OWQ1NGZlMWM4YzZiZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ODM4NzhmMDlmODM4ZjkwY2Y4MjQ4ZTcwNDdmOGNhMzI4MDAzYjRjNjIwNmI4MjVlZDU3NGMxNjJhNTQ4ZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b8684a117094904b87036a09e2d41d0",
+      "statement": "gold_dq_scorecard reports counts and shares for zero-amount, origin-balance mismatch and merchant-with-balance checks as one row.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L128-L140",
+          "version": "repo-lines-v1:sha256:28413c8be805af7f19b1b838655358de81f1328103d22720c2a12e11bdbd97b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZWU1NzQ0OTU5NWJiNDc5MDJhN2JlNzg5N2NjOThmMGYwMDNlNGFlNzI3OTU4MmIzNjk3NjVmNzQ0M2YyNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDhhZGVjMGRmNGY0MWUzZGVjN2QwZjc1YTUyNTNhZmE4Y2NiZGQwYTdkNzY5ZGY1NDA0NzQ2MzdjOGRmMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZmM4YzlhNDgzMzkzMzhhZTEzNzY3NWEwY2I1NTdhYWQwYWVlMTQzNzVkYjFlYzFlYjRmZjBiYzBkOWZiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxNjA4MzU4MDc3NzdkYmUwNThiMjkxMmUyYzFlMjY0ZjZmMGIwNjc5Mzc3MDZkODFjZDQ0NTYzYmQ5NDI1ZmEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9d894c6bcf387ab85dc4ed50cc753dcc3bdd8925e8850dbc2cbdff7b02e99d92",
+  "claims": [
+    {
+      "id": "claim_7b4fda8737424140ab619f1f548e680f",
+      "statement": "run_all uses package-relative imports, so the pipeline must be launched as a module (python -m pipeline.run_all).",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/run_all.py#L1-L3",
+          "version": "repo-lines-v1:sha256:411483a0e1e0558ee7d621bb8f879d2e637f403b3bb126f7041a190e41fe5510:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q1Y2M5NTcwOWExOTA5NDE2N2ZmYzg0NTFlM2IzN2YzZmZiZjI5OTg2OTU4OWM0NTU2MjE2MmUwNGQ3MjRmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUwMGI4MjRlYjBhMzc1MjIzYjk2YmYyMmQxZDZhOTUyN2YxMjRjMjE1N2ZlZWU4MWIwZTBhOTUwYmY0MGViNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE5NDU0ZTc5MmM5NDgzODk1ZDgzYTlkNGRmNzRjMmU1NDY1MjViNzJjYzIwYzgwZmYzMjBhNjRhODEyZDMxMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e0b57e0ee264902906fd1de097d935d",
+      "statement": "All pipeline input and output paths are relative to the working directory (./paysim_data/dataset.csv and lake/), so commands must run from the repo root.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/bronze.py#L11-L14",
+          "version": "repo-lines-v1:sha256:49fc63d75c3456e4e798f87a3d9f9108aacadcddfbc469b9d80950716d1353ee:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJlMDViNzJlNTlmMWMxOTc2N2Q5ZGU0MzY3NDgzMDc4NjRiZDk2ZTM1ZTY5MTBmMWQ2MTUxNGRkNGE1NzQ3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTczN2Q2OTgxYjRkNGIxNDRkMmQwZWVjZTE3MzZjNDFjNmRkMmM2MmIxMmUxNDVhMjA4ZDcyMzIwNjdhY2Q2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWE3YzBjMTY5OTQ2NjQ1ZTI5ZTI5YjZjZWZjNzgyOWM1YjFkOWJiMjQ2YjE0YTAxZGZiNGIyNGUyZjg0NDQ4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY1N2FlNDY4MzFkOWY0YjJjYmFhMGU4M2M3ODFjNmVlYjUzODdkMWM5MzJmMTc3MTU4ZWY3MTJhMjc3ZWIwOSJ9"
+        },
+        {
+          "resource": "repo://pipeline/gold.py#L179-L181",
+          "version": "repo-lines-v1:sha256:faa9565683c29004eafc8cc081f5a89f81d3e813da023f2b663a0f055bc72bdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc5MDFjY2M2ZDcwYjhhOGQ5YjM5YTQ0MzJiZmM1NGQzNDJkM2I0YTQ3ZWNlZjdlMDNlNmFmYTAwNmYxNDc0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzgwNTdhZGQwNWJlOWFhZmFlZTk2YmY3MTRkNDJmN2RiMjhhNWYzNWU2MTRmYTU0MDk5YjQyM2FmNjQ3OWY0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNkMTcxZGU3NTQzMWEwMjFhMGQ5NGZhNzZmYWJmMGQ3MTM5Yzg5OGMxYTBiNDRiNDNjYTYwOTAzZmExYjg0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEyZDMxNjA5MzU0ODcxYTdmYjgwYzcyN2QyMDRiOGIxMWRkNjVkMzU4OTZmMjEyZGEyOTRjOTdlODNkOGYxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d48ee32b6c154dea9c881d2dfecb99d4",
+      "statement": "Silver and gold run their assert checks before writing Parquet, so a failed check leaves that stage's lake output unwritten for the run.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/gold.py#L184-L195",
+          "version": "repo-lines-v1:sha256:ceb6d21a1c4084566863da729b23b9256442b591c4fc35280bd67f2368052da6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMmZlZDhhM2YwOTJmYjVmYzc2YTk1YzgxM2U2NTQ0NTM2Y2IwYzNjNmYxZWY5MjNjM2VlYjA3OGIyZDQwMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYjQzNzE2MGE4MDZkMTZlMjAxNDk3NjU4YzRlMDQyMTU3NzFjMjU5MDNlYjA3MmFkMjE2N2EzMWY1OThhNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NDU0NzExMzIyOThhYTVjZWFlZDYyNmVlOGMyNTgwYTI1Y2VmMmZhNWI2ZGMwNGEyY2U1OGFmOTYzNGYxOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiZWUwODU1NjlkY2MxYjdlMzgyZWJiMWU0YjkzMTExNTIwNjMyOGIxZDgyZDFhMDU1ZmM5ZWJhZGE0ODNiYzMifQ"
+        },
+        {
+          "resource": "repo://pipeline/silver.py#L84-L88",
+          "version": "repo-lines-v1:sha256:bc2e484a4f8f3509444855837c57e14a56167a9012091706a4ef4f97424139d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWMxY2Q2MGQwZWYxY2I4YTc3N2E4MDJmNmU0ZTI0NjU5ZWMxZjExNDE1NmIwMGNjNWQ1OTc4NWUwYmZjMTk0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1ZmUwOWEzYzczYTg2MTRjYmRiYmZkMzdjMDFhNWI3MzVhMTQwZDI4MjczYzg0MTYwNzljNDg0OWVhNTM2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjY4ZjYyZGNjNzA5MjZlOGI5MWYzNzU5MTgyMmNjYjc2ODhmOTNlNThjZDZlMzlkMjliMDQ0ZGRhMGY5MTViYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzllZmVlNzRhZWE1MzZiMmE3YTM2MzY3ZjE5MjEwNWI2MTkyMjIyY2NmMTM0NDEzODI2NGFjMzFmNDEyNmQ4NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e19840c485e643af80e47eb95960d604",
+      "statement": "Bronze computes the CSV row count alongside the loaded count but only returns and prints it; it does not assert equality.",
+      "evidence": [
+        {
+          "resource": "repo://pipeline/bronze.py#L16-L20",
+          "version": "repo-lines-v1:sha256:d9bf19de5de665780399f609e944483effbe045cece5e6cd25f644d8303bbec3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM1MzVkNTA1N2EzZWIxOTI4MzJlZjYxYWE2MTMwYmU3NTI0NjIxMDJhZTIyM2I4OTk0N2Y2NDdiZjY4NWJiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZkYTdkYzRkY2U4YTM5YWEyNmVhY2IyNjk3NWY0ZThlMjk4MzcwNWE4OTA3OTZhZWZjYWQwYzYzMDJhYjNkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFmMDdlNzg3OGE2OTA3Yzc4YmUwNmE3YzhmODcwMzhlNWViMzc2Njc3ZDkzMzAyNGVjNzI4MDQ3MmY2M2Q2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJhNTE2NmFkOWRiOWJhNjQ4YzEwMzJlYmJkMzRkY2QwZDA4NWI1MDAyM2I4MzllZjVjNjhjYTFkYjkzYTU2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4a8164cebb44c24a0c9bd2e9a66ddb4",
+      "statement": "The definition of done requires CTAS-built tables, passing layer checks, and a successful run_all from a clean lake/.",
+      "evidence": [
+        {
+          "resource": "repo://docs/agile_process.md#L60-L67",
+          "version": "repo-lines-v1:sha256:543c969b11286eb7ad66444e548ce1d87526ae3e6825b3c82f6fc9a78f8d8171:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ0MmNjMDU5N2MwNDdjOGI0NmZjYTc0MjFjYTE2ZWUwMTZiYzZjYmUxODlhYjBkYzRiNmJhODY2YTlhMjU0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFhMjRkYTRjMThmMTFmOWE1NWM2YWJlNzI5OWIzNWIzZmRjNzhmMDE4NGNkODEwZjcxZWE0OTBiODNhNjZiOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQzNGYyZWEzMmUyMGE3ODFkZDUxODg3ZGEzMTE0NjNhOTkyMjIzYjNhYjQ5NTVjOWVkMmNlZDFlNDMzNjE3OCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T00:46:34.230Z"
+  }
+}
