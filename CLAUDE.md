@@ -15,3 +15,11 @@ Treat this as a simulation: the user is a team member working as a forward-deplo
 ## Working rules
 - Keep the SQL-first CTAS style for pipeline tables.
 - Do not add tooling (dbt, Airflow, Spark) until the current code shows the problem it solves.
+
+<!-- OPENWIKI:START -->
+
+## OpenWiki
+
+@AGENTS.md
+
+<!-- OPENWIKI:END -->

@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-04T00:49:54.099Z",
-  "command": "init",
+  "updatedAt": "2026-12-14T18:01:04.618Z",
+  "command": "update",
   "gitHead": "8ca0956c7fe8c498f2fe2b507647f464eb91bc0b",
-  "model": "host-agent/claude",
-  "status": "complete",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "status": "interrupted",
   "language": "en"
 }
