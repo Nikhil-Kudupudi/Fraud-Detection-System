@@ -1,23 +1,24 @@
 """Simulate PaySim transactions: random generates the feature columns, the trained model decides isFraud and isFlaggedFraud.
 
-Run from the project root:  uv run python -m data_simulation.source_faker [n_rows] [seed]
+Each generate_data() call is one batch from the "client", saved to <PAYSIM_DATA_DIR>/year_month_day=YYYY-MM-DD/batch_<time>.parquet.
 Needs models/fraud_model.joblib from notebooks/model_training.ipynb.
 """
+import os
 import random
-import sys
-from pathlib import Path
+from datetime import datetime
 
 import duckdb
 import joblib
 import numpy as np
-import pandas as pd
+import polars as pl
 from faker import Faker
 
 from pipeline.features import clean_sql, features_sql, predict_labels
 
 fake = Faker()
-ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "models" / "fraud_model.joblib"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.path.join(ROOT, "models", "fraud_model.joblib")
+OUT_DIR = os.environ.get("PAYSIM_DATA_DIR", os.path.join(ROOT, "paysim_data"))  # deployments point this at their storage
 FRAUD_AMOUNT_CAP = 10_000_000  # real fraud is split into chunks of at most 10M
 GRID = np.linspace(0, 1, 101)  # percentile positions of profile["amount_quantiles"]
 
@@ -87,26 +88,38 @@ def fake_transaction(profile: dict) -> dict:
                 newbalanceDest=newbalanceDest)
 
 
-def simulate(n: int = 1000, seed: int | None = None) -> pd.DataFrame:
-    """n rows in the raw PaySim schema; isFraud and isFlaggedFraud sampled from the saved model."""
+def simulate(n: int = 1000, seed: int | None = None) -> pl.DataFrame:
+    """n rows in the raw PaySim schema plus created_at; isFraud and isFlaggedFraud sampled from the saved model."""
     random.seed(seed); Faker.seed(seed)
     bundle = joblib.load(MODEL_PATH)
 
-    raw = pd.DataFrame([fake_transaction(bundle["sim_profile"]) for _ in range(n)])
+    raw = pl.DataFrame([fake_transaction(bundle["sim_profile"]) for _ in range(n)])
     con = duckdb.connect()
     con.register("raw", raw)
     X = con.sql(features_sql(f"({clean_sql('raw')})", with_labels=False)).df()  # same cleaning + features as training
 
     _, is_fraud, is_flagged, p = predict_labels(bundle, X, rng=np.random.default_rng(seed))
-    raw["isFraud"], raw["isFlaggedFraud"] = is_fraud, is_flagged
     fraud_cols = [i for i, c in enumerate(bundle["model"].classes_) if bundle["category_labels"][c][0]]
-    raw["fraud_probability"] = p[:, fraud_cols].sum(axis=1)
-    return raw
+    return raw.with_columns(
+        isFraud=pl.Series(is_fraud),
+        isFlaggedFraud=pl.Series(is_flagged),
+        fraud_probability=pl.Series(p[:, fraud_cols].sum(axis=1)),
+        created_at=pl.lit(datetime.now().replace(microsecond=0)),  # when the client sent this batch
+    )
+
+
+def generate_data(n: int = 10_000, seed: int | None = None) -> str:
+    """Simulate one batch and save it under its year_month_day partition. Returns the file written."""
+    df = simulate(n, seed)
+    created_at = df["created_at"][0]
+    # one file per batch: polars' partition_by names every file 00000000.parquet, so a 2nd batch that day would overwrite the 1st
+    part_dir = os.path.join(OUT_DIR, f"year_month_day={created_at:%Y-%m-%d}")
+    os.makedirs(part_dir, exist_ok=True)
+    out = os.path.join(part_dir, f"batch_{created_at:%H%M%S}_{datetime.now():%f}.parquet")
+    df.write_parquet(out)
+    return out
+
 
 
 if __name__ == "__main__":
-    out = simulate(int(sys.argv[1]) if len(sys.argv) > 1 else 1000, int(sys.argv[2]) if len(sys.argv) > 2 else None)
-    drains = (out.amount == out.oldbalanceOrg) & (out.amount > 0) & out.type.isin(["TRANSFER", "CASH_OUT"])
-    print(out.head(5).to_string())
-    print(out.groupby("type")[["isFraud", "isFlaggedFraud"]].agg(["sum", "mean"]))
-    print(f"fraud among draining rows {out.isFraud[drains].mean():.2%} ({drains.sum()} rows), among the rest {out.isFraud[~drains].mean():.4%}")
+    generate_data(n=10_000)

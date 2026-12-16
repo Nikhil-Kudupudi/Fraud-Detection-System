@@ -1,6 +1,6 @@
 .venv/
 node_modules/
-paysim_data/*.csv
+paysim_data/
 lake/
 *.duckdb
 __pycache__/
