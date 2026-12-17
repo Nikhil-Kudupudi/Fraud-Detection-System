@@ -38,6 +38,7 @@ def build_silver_transactions():
             isFraud AS is_fraud,
             CAST(isFlaggedFraud AS BOOLEAN) AS is_flagged,
             (step - 1) // 24 + 1 AS sim_day,
+            CAST(created_at AS DATE) + CAST((step - 1) // 24 AS INTEGER) AS sim_date,  -- batch's created_at date = sim_day 1; disambiguates the repeating 1..31 cycle across batches
             MOD(step, 24) AS hour_of_day,
             MOD(step, 24) BETWEEN 0 AND 6 AS is_night,
             LEFT(UPPER(TRIM(nameDest)), 1) AS dest_type,

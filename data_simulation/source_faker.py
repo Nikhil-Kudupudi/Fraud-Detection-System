@@ -1,6 +1,6 @@
 """Simulate PaySim transactions: random generates the feature columns, the trained model decides isFraud and isFlaggedFraud.
 
-Each generate_data() call is one batch from the "client", saved to <PAYSIM_DATA_DIR>/year_month_day=YYYY-MM-DD/batch_<time>.parquet.
+Each generate_data() call is one batch from the "client", saved to <PAYSIM_DATA_DIR>/created_at=YYYY-MM-DD/batch_<time>.parquet.
 Needs models/fraud_model.joblib from notebooks/model_training.ipynb.
 """
 import os
@@ -109,11 +109,11 @@ def simulate(n: int = 1000, seed: int | None = None) -> pl.DataFrame:
 
 
 def generate_data(n: int = 10_000, seed: int | None = None) -> str:
-    """Simulate one batch and save it under its year_month_day partition. Returns the file written."""
+    """Simulate one batch and save it under its created_at (date) partition. Returns the file written."""
     df = simulate(n, seed)
     created_at = df["created_at"][0]
     # one file per batch: polars' partition_by names every file 00000000.parquet, so a 2nd batch that day would overwrite the 1st
-    part_dir = os.path.join(OUT_DIR, f"year_month_day={created_at:%Y-%m-%d}")
+    part_dir = os.path.join(OUT_DIR, f"created_at={created_at:%Y-%m-%d}")
     os.makedirs(part_dir, exist_ok=True)
     out = os.path.join(part_dir, f"batch_{created_at:%H%M%S}_{datetime.now():%f}.parquet")
     df.write_parquet(out)
