@@ -120,6 +120,5 @@ def generate_data(n: int = 10_000, seed: int | None = None) -> str:
     return out
 
 
-
 if __name__ == "__main__":
     generate_data(n=10_000)
