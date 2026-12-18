@@ -1,6 +1,6 @@
 # Fraud Model: How the Training Pipeline Was Built
 
-Notebook: `notebooks/model_training.ipynb`. Shared code: `pipeline/features.py`. Consumer: `data_simulation/source_faker.py`.
+Notebook: `notebooks/model_training.ipynb`. Shared code: `data_simulation/features.py`. Consumer: `data_simulation/source_faker.py`.
 
 **Goal:** learn `isFraud` and `isFlaggedFraud` from the other PaySim columns, so the simulator can generate transactions
 at random and let the model decide the labels, keeping simulated fraud patterns close to the real data.
@@ -8,7 +8,7 @@ at random and let the model decide the labels, keeping simulated fraud patterns 
 ```
 paysim_raw ──3.1 split──> raw_split ──3.2 clean──> clean_transactions ──3.3 features──> ml_features
                                                                                             │
-                         models/fraud_model.joblib <──3.6 save── 3.5 test <── 3.4 train ────┘
+data_simulation/simulation_models/fraud_model.joblib <──3.6 save── 3.5 test <── 3.4 train ──┘
                                     │
                          data_simulation/source_faker.py (step 4)
 ```
@@ -98,7 +98,7 @@ Also in the notebook: per-category report, confusion matrices, an error breakdow
 
 ## Step 3.6: Save the models
 
-`models/fraud_model.joblib` (gradient boosting, used by the simulator) and `models/fraud_baseline.joblib`. Each is a dict:
+`data_simulation/simulation_models/fraud_model.joblib` (gradient boosting, used by the simulator) and `data_simulation/simulation_models/fraud_baseline.joblib`. Each is a dict:
 
 | Key | Contents |
 |---|---|

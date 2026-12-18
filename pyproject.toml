@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
     "boto3>=1.45.3",
+    "dbt>=2.0.20",
     "duckdb>=2.0.1",
     "duckdb-engine>=0.17.0",
     "faker>=40.69.0",

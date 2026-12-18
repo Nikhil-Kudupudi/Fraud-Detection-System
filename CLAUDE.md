@@ -13,5 +13,6 @@ Treat this as a simulation: the user is a team member working as a forward-deplo
 - Do not agree by default. Push back where the user's reasoning is off, and say why.
 
 ## Working rules
-- Keep the SQL-first CTAS style for pipeline tables.
-- Do not add tooling (dbt, Airflow, Spark) until the current code shows the problem it solves.
+- Keep the SQL-first style: every pipeline table is one dbt model (a single SELECT materialized as a table), never patched with ALTER/UPDATE.
+- Adopt industry-standard tooling (dbt now; orchestration, Spark/Databricks later) ahead of the problem: simulated time is compressed, so waiting for the pain to appear takes months. When adding a tool, still name the production problem it solves.
+- dbt project lives in `pipeline/` and follows the dbt layout: `models/staging` (1:1 rename/cast of sources), `models/intermediate` (reusable logic), `models/marts` (business tables), `tests/`, `macros/`, `seeds/`, `analyses/`.
