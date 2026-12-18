@@ -3,29 +3,26 @@ name: Data delivery
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 8 * * *"
+    - cron: "* * * * *"
+
+permissions:
+  id-token: write # OIDC login to AWS, no stored keys
+  contents: read
+
 jobs:
   create-data-delivery:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-        - name: checkout repository
-          uses: actions/checkout@v6
+      - uses: actions/checkout@v6
 
-        - name: Install uv
-          uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-          with:
-            version: latest-known
-            require-checksums: true
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
-        - name: setup python
-          uses: actions/setup-python@v5
-          with:
-            python-version:  "3.12"
-        - name: Verify python
-          run: python --version
+      - run: uv sync --locked
 
-        - name: Install dependencies
-          run: uv  sync --locked --all-extras --dev
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/${{ vars.AWS_ROLE_NAME }}
+          aws-region: ${{ vars.AWS_REGION }}
 
-        - name: Run python script
-          run: python data_simulation/source_faker.py
+      - run: uv run python -m data_simulation.source_faker
