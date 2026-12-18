@@ -1,6 +1,6 @@
 sources:
   - name: paysim
-    description: Bronze. Raw copy of the client's deliveries plus lineage columns, written by pipeline/bronze.py.
+    description: Bronze. Raw copy of the client's deliveries plus lineage columns, written by ingestion/bronze.py.
     tables:
       - name: bronze_transactions
         config:

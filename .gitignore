@@ -7,9 +7,9 @@ __pycache__/
 *.pyc
 
 # dbt
-pipeline/target/
-pipeline/logs/
-pipeline/.user.yml
+dbt_pipeline/target/
+dbt_pipeline/logs/
+dbt_pipeline/.user.yml
 
 # graphify
 graphify-out/

@@ -1,7 +1,7 @@
 """Simulate PaySim transactions: random generates the feature columns, the trained model decides isFraud and isFlaggedFraud.
 
 Each generate_data() call is one batch from the "client", saved to <OUT_DIR from utils/paths.py>/created_at=YYYY-MM-DD/batch_<time>.parquet.
-Needs data_simulation/simulation_models/fraud_model.joblib from notebooks/model_training.ipynb.
+Needs ml/models/fraud_model.joblib from ml/notebooks/model_training.ipynb.
 """
 import os
 import random
@@ -13,11 +13,11 @@ import numpy as np
 import polars as pl
 from faker import Faker
 
-from data_simulation.features import clean_sql, features_sql, predict_labels
+from ml.features import clean_sql, features_sql, predict_labels
 from utils.paths import OUT_DIR, ROOT
 
 fake = Faker()
-MODEL_PATH = os.path.join(ROOT, "data_simulation", "simulation_models", "fraud_model.joblib")
+MODEL_PATH = os.path.join(ROOT, "ml", "models", "fraud_model.joblib")
 FRAUD_AMOUNT_CAP = 10_000_000  # real fraud is split into chunks of at most 10M
 GRID = np.linspace(0, 1, 101)  # percentile positions of profile["amount_quantiles"]
 

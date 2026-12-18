@@ -12,7 +12,7 @@ OUT_DIR = os.environ.get("PAYSIM_DATA_DIR", SOURCE_DELIVERY_S3)
 TARGET = os.environ.get("DBT_TARGET", "dev")
 assert TARGET in ("dev", "prod"), f"DBT_TARGET must be dev or prod, got {TARGET!r}"
 PIPELINE_BUCKET = "s3://fraud-detection-pipeline-nikhil"
-LAKE_ROOT = PIPELINE_BUCKET if TARGET == "prod" else f"{PIPELINE_BUCKET}/dev"  # same rule in pipeline/macros/lake_root.sql
+LAKE_ROOT = PIPELINE_BUCKET if TARGET == "prod" else f"{PIPELINE_BUCKET}/dev"  # same rule in dbt_pipeline/macros/lake_root.sql
 SOURCE_GLOB = f"{SOURCE_DELIVERY_S3}/created_at=*/*.parquet"
 BRONZE_DIR = f"{LAKE_ROOT}/bronze"
 SILVER_DIR = f"{LAKE_ROOT}/silver"

@@ -1,6 +1,6 @@
 """Cleaning, features, labels and prediction for the fraud model.
 
-Shared by notebooks/model_training.ipynb (training) and data_simulation/source_faker.py (simulation),
+Shared by ml/notebooks/model_training.ipynb (training) and data_simulation/source_faker.py (simulation),
 so both clean and featurise rows the same way and the simulator labels rows exactly as the model was tested.
 """
 import numpy as np

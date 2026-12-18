@@ -61,7 +61,7 @@ Backlog → Ready → In progress → Review → Done
 **Done**
 - [ ] Tables built with `CREATE OR REPLACE TABLE ... AS SELECT` (idempotent rerun)
 - [ ] Layer checks pass: row counts reconcile, fraud totals match, no rows silently dropped
-- [ ] `uv run python -m pipeline.run_all` succeeds from a clean `lake/`
+- [ ] `uv run python -m dbt_pipeline.run_all` succeeds from a clean `lake/`
 - [ ] Dashboard shows the answer (for gold/dashboard tasks)
 - [ ] Docs updated (README, layer contract, caveats) if behaviour changed
 - [ ] Merged to `main`

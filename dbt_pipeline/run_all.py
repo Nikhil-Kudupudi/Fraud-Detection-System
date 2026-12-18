@@ -10,7 +10,7 @@ from pathlib import Path
 
 from utils.paths import LAKE_ROOT, TARGET
 
-from .bronze import run_bronze_data
+from ingestion.bronze import run_bronze_data
 
 DBT_PROJECT = Path(__file__).parent
 
