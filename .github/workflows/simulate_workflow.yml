@@ -20,9 +20,17 @@ jobs:
 
       - run: uv sync --locked
 
+      - name: Debug vars (temporary, remove after fixing)
+        run: |
+          echo "account_id=[${{ vars.AWS_ACCOUNT_ID }}]"
+          echo "role_name=[${{ vars.AWS_ROLE_NAME }}]"
+          echo "region=[${{ vars.AWS_REGION }}]"
+          echo "arn=arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/${{ vars.AWS_ROLE_NAME }}"
+
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/${{ vars.AWS_ROLE_NAME }}
           aws-region: ${{ vars.AWS_REGION }}
+          retry-max-attempts: 2
 
       - run: uv run python -m data_simulation.source_faker
