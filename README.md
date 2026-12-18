@@ -17,13 +17,14 @@ The MVP dashboard answers the business questions in [docs/business_questions.md]
 paysim_data/dataset.csv
         │  pipeline/bronze.py   raw copy + lineage columns (_row_num, _source_file, ingest date)
         ▼
-lake/bronze/transactions/       Parquet, values untouched
-        │  pipeline/silver.py   typed, renamed, enriched, DQ-flagged (nothing dropped)
+<lake>/bronze/                  Parquet, values untouched = dbt source `paysim.bronze_transactions`
+        │  dbt staging/       stg_paysim__transactions: rename + cast only
+        │  dbt intermediate/  int_transactions__enriched: time, business, DQ flags (nothing dropped)
         ▼
-lake/silver/transactions/
-        │  pipeline/gold.py     business aggregates + reconciliation tests
+<lake>/silver/                  partitioned by sim_day
+        │  dbt marts/         fraud/*, data_quality/*: business aggregates
         ▼
-lake/gold/*.parquet  ──►  dashboard/app.py (Streamlit, reads gold only)
+<lake>/gold/*.parquet  ──►  dashboard/app.py (Streamlit, reads gold only)
 ```
 
 Layer contracts and the gold table list are in [docs/backlog.md](docs/backlog.md#layer-contracts).
@@ -37,7 +38,9 @@ Requires Python 3.14 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-uv run python -m pipeline.run_all        # bronze -> silver -> gold, with built-in checks
+uv run python -m pipeline.run_all        # bronze -> dbt build (models + tests) -> export, dev target: s3://<bucket>/dev/
+DBT_TARGET=prod uv run python -m pipeline.run_all  # same against the prod lake: s3://<bucket>/
+cd pipeline && uv run dbt build --select +marts.fraud  # dbt alone; `+` builds upstream too (dbt runs in memory, nothing is kept between runs)
 uv run streamlit run dashboard/app.py    # open the dashboard
 ```
 
@@ -47,7 +50,12 @@ Run from the repo root: paths are relative to it.
 
 | Path | Purpose |
 |---|---|
-| `pipeline/` | One module per layer, plus `run_all.py` as the entry point |
+| `pipeline/bronze.py` | Ingestion (Python): source parquet → bronze, values untouched |
+| `pipeline/` | dbt project root (`dbt_project.yml`, `profiles.yml`: `dev` = `s3://<bucket>/dev`, `prod` = `s3://<bucket>`, DuckDB in memory, nothing stored locally) |
+| `pipeline/models/` | `staging/` (1:1 rename/cast), `intermediate/` (silver), `marts/` (gold). Schemas `silver` and `gold` |
+| `pipeline/tests/` | Singular dbt tests: each returns failing rows. Generic tests live in the `_*.yml` next to models |
+| `pipeline/macros/`, `seeds/`, `analyses/` | dbt macros, static lookup CSVs, ad-hoc version-controlled queries |
+| `pipeline/run_all.py` | Orchestration: bronze → `dbt build`. dbt's on-run-end hook (`macros/export_to_lake.sql`) writes silver and gold to S3 only if every model and test passed |
 | `dashboard/app.py` | Streamlit dashboard over the gold tables |
 | `docs/business_questions.md` | Data facts, personas and the question catalogue |
 | `docs/backlog.md` | Epics, tasks and their "done when" criteria |

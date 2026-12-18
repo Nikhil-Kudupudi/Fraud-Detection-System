@@ -9,13 +9,19 @@ Status key: ✅ done · 🟡 partial (gap noted) · ⬜ not started. Synced with
 
 ```
 paysim_data/dataset.csv            # source (keep out of git)
-lake/bronze/transactions/          # raw parquet, untouched values; hive-partitioned by ingested_at_source, type, isFraud
-lake/silver/transactions/          # typed, cleaned, enriched, partitioned by sim_day
-lake/silver/dq_results/            # ⬜ not built yet: one row per DQ check run
-lake/gold/<table>.parquet          # one file per gold table, read by the dashboard
-pipeline/bronze.py  silver.py  gold.py  run_all.py
+<lake>/bronze/                     # <lake> = s3://fraud-detection-pipeline-nikhil (prod) or .../dev (dev); raw parquet, untouched values; hive-partitioned by ingested_at_source, type, isFraud
+<lake>/silver/                     # typed, cleaned, enriched, partitioned by sim_day
+<lake>/silver/dq_results/          # ⬜ not built yet: one row per DQ check run
+<lake>/gold/<table>.parquet        # one file per gold table, read by the dashboard
+pipeline/bronze.py                 # ingestion (Python)
+pipeline/dbt_project.yml           # dbt project root; profiles.yml: dev (local) / prod (S3)
+pipeline/models/staging/paysim/    # source + stg_paysim__transactions (rename, cast)
+pipeline/models/intermediate/fraud/  # int_transactions__enriched = silver
+pipeline/models/marts/{fraud,data_quality}/  # gold tables
+pipeline/tests/*.sql               # singular dbt tests: return failing rows
+pipeline/run_all.py                # orchestration: bronze -> dbt build -> export
 dashboard/app.py
-tests/                             # ⬜ not created: checks currently live as test_* asserts inside silver.py / gold.py
+tests/test_all.py                  # pytest: runs the whole pipeline
 ```
 
 ## Layer contracts
@@ -33,7 +39,7 @@ tests/                             # ⬜ not created: checks currently live as t
 - Passed through from bronze: `step`, `type`, `_source_file`, `ingested_at_source`.
 - ⬜ `silver.dq_results`: check name, rows failed, % failed, run timestamp.
 
-**Gold: business-ready tables** (DuckDB table `gold_<name>`, exported to `lake/gold/gold_<name>.parquet` via `GOLD_TABLES`).
+**Gold: business-ready tables** (dbt model in `pipeline/models/marts/`, DuckDB table `gold.<name>`, exported to `<lake>/gold/<name>.parquet`; the `gold_` prefixes below are the old names).
 | Table | Grain (built) | Answers | Status |
 |---|---|---|---|
 | `gold_fraud_by_type` | type | Q1, Q2, Q3 | ✅ |
@@ -72,7 +78,7 @@ tests/                             # ⬜ not created: checks currently live as t
 - ✅ **T3.3** `gold_kpi_hourly_risk` with fraud rate per hour (Q5)
 - ✅ **T3.4** `gold_amount_band_profile` (Q6)
 - ✅ **T3.5** `gold_fraud_patterns`: % draining, count at cap (Q7)
-- 🟡 **T3.6** `gold_rule_performance`: TP, FP, FN, precision, recall, alert count, fraud value caught/missed for the `isFlaggedFraud`, `TRANSFER>200k` and 2–3 candidate rules (Q8–Q10). *Gap:* only `isFlaggedFraud` TP/FP/FN/TN; no `rule_name` grain, other rules, precision/recall or value caught/missed (`shortcut:` in `gold.py`).
+- 🟡 **T3.6** `gold_rule_performance`: TP, FP, FN, precision, recall, alert count, fraud value caught/missed for the `isFlaggedFraud`, `TRANSFER>200k` and 2–3 candidate rules (Q8–Q10). *Gap:* only `isFlaggedFraud` TP/FP/FN/TN; no `rule_name` grain, other rules, precision/recall or value caught/missed (`shortcut:` in `gold_rule_performance.sql`).
 - 🟡 **T3.7** `gold_dq_scorecard` (Q12, Q13). *Gap:* zero-amount, origin-balance mismatch and merchant-balance counts/shares only; no bronze→silver completeness (Q13), one wide row instead of one row per check.
 - 🟡 **T3.8** Tests (`test_gold_tables`): reconcile gold totals back to silver (fraud count, total amount). *Gap:* only `gold_fraud_by_type` is reconciled.
 

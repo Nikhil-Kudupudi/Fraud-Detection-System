@@ -5,3 +5,11 @@ lake/
 *.duckdb
 __pycache__/
 *.pyc
+
+# dbt
+pipeline/target/
+pipeline/logs/
+pipeline/.user.yml
+
+# graphify
+graphify-out/
