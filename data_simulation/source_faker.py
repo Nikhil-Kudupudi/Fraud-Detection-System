@@ -18,7 +18,7 @@ from pipeline.features import clean_sql, features_sql, predict_labels
 fake = Faker()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(ROOT, "models", "fraud_model.joblib")
-OUT_DIR = os.environ.get("PAYSIM_DATA_DIR", os.path.join(ROOT, "paysim_data"))  # deployments point this at their storage
+OUT_DIR = os.environ.get("PAYSIM_DATA_DIR", os.path.join(ROOT, "paysim_data"))  # deployments point this at their storage, e.g. s3://fraud-data-shared-bucket/source_delivery
 FRAUD_AMOUNT_CAP = 10_000_000  # real fraud is split into chunks of at most 10M
 GRID = np.linspace(0, 1, 101)  # percentile positions of profile["amount_quantiles"]
 
@@ -113,10 +113,11 @@ def generate_data(n: int = 10_000, seed: int | None = None) -> str:
     df = simulate(n, seed)
     created_at = df["created_at"][0]
     # one file per batch: polars' partition_by names every file 00000000.parquet, so a 2nd batch that day would overwrite the 1st
-    part_dir = os.path.join(OUT_DIR, f"created_at={created_at:%Y-%m-%d}")
-    os.makedirs(part_dir, exist_ok=True)
-    out = os.path.join(part_dir, f"batch_{created_at:%H%M%S}_{datetime.now():%f}.parquet")
-    df.write_parquet(out)
+    part_dir = f"{OUT_DIR.rstrip('/')}/created_at={created_at:%Y-%m-%d}"
+    if not OUT_DIR.startswith("s3://"):  # S3 has no directories to create
+        os.makedirs(part_dir, exist_ok=True)
+    out = f"{part_dir}/batch_{created_at:%H%M%S}_{datetime.now():%f}.parquet"
+    df.write_parquet(out)  # polars writes s3:// URIs directly, credentials from the AWS_* env vars
     return out
 
 
