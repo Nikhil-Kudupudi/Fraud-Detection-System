@@ -1,6 +1,6 @@
 -- 1:1 with bronze: snake_case names and final types only. Business logic belongs in intermediate.
 with source as (
-    select * from {{ source('paysim', 'bronze_transactions') }}
+    select * from {{ source('paysim', 'raw_transactions') }}
 )
 
 select
@@ -12,7 +12,7 @@ select
     cast(newbalanceDest as decimal(18, 2)) as receiver_balance_after_txn,
     nameOrig as sender_account_id,
     nameDest as receiver_account_id,
-    isFraud as is_fraud,
+    cast(isFraud as boolean) as is_fraud,
     cast(isFlaggedFraud as boolean) as is_flagged,
-    * exclude (_row_num, amount, oldbalanceOrg, newbalanceOrig, oldbalanceDest, newbalanceDest, nameOrig, nameDest, isFraud, isFlaggedFraud)
+    * except (amount)
 from source

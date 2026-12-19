@@ -17,7 +17,7 @@ DBT_PROJECT = Path(__file__).parent
 
 def run_dbt():
     dbt = shutil.which("dbt", path=Path(sys.executable).parent) or "dbt"  # prefer the dbt installed next to this Python
-    subprocess.run([dbt, "build", "--target", TARGET, "--profiles-dir", "."], cwd=DBT_PROJECT, check=True)
+    subprocess.run([dbt, "build", "--target", TARGET], cwd=DBT_PROJECT, check=True)
 
 
 def run_all():

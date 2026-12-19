@@ -5,7 +5,7 @@ select
     is_fraud,
     count(*) as txn_count,
     sum(amount) as txn_value,
-    count(*) filter (amount = 10000000) as at_cap_count
+    count(*) filter (where amount = 10000000) as at_cap_count
 from {{ ref('int_transactions__enriched') }}
 group by amount_band, is_fraud
 order by amount_band

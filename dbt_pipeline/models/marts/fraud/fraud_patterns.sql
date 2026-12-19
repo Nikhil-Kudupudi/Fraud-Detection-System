@@ -10,8 +10,8 @@ totals as (
 
 select
     count(*) as fraud_total,
-    count(*) filter (drains_origin) as drains_origin_count,
-    count(*) filter (drains_origin) / (select fraud_total from totals) as drains_origin_share,
-    count(*) filter (amount = 10000000) as at_cap_count,
-    count(*) filter (amount = 10000000) / (select fraud_total from totals) as at_cap_share
+    count(*) filter (where drains_origin) as drains_origin_count,
+    count(*) filter (where drains_origin) / (select fraud_total from totals) as drains_origin_share,
+    count(*) filter (where amount = 10000000) as at_cap_count,
+    count(*) filter (where amount = 10000000) / (select fraud_total from totals) as at_cap_share
 from fraud_trans

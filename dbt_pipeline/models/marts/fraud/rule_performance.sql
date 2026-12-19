@@ -21,12 +21,12 @@ counts as (
     select
         rule_name,
         count(*) as total_txns,
-        count(*) filter (is_fraud and hit) as TP,
-        count(*) filter (not is_fraud and hit) as FP,
-        count(*) filter (is_fraud and not hit) as FN,
-        count(*) filter (not is_fraud and not hit) as TN,
-        ifnull(sum(amount) filter (is_fraud and hit), 0) as fraud_value_caught,
-        ifnull(sum(amount) filter (is_fraud and not hit), 0) as fraud_value_missed
+        count(*) filter (where is_fraud and hit) as TP,
+        count(*) filter (where not is_fraud and hit) as FP,
+        count(*) filter (where is_fraud and not hit) as FN,
+        count(*) filter (where not is_fraud and not hit) as TN,
+        ifnull(sum(amount) filter (where is_fraud and hit), 0) as fraud_value_caught,
+        ifnull(sum(amount) filter (where is_fraud and not hit), 0) as fraud_value_missed
     from hits
     group by rule_name
 )

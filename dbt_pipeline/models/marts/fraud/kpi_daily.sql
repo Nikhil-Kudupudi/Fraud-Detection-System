@@ -5,9 +5,9 @@ select
     type,
     count(*) as txn_count,
     sum(amount) as txn_value,
-    count(*) filter (is_fraud) as fraud_count,
-    ifnull(sum(amount) filter (is_fraud), 0) as fraud_value,
-    count(*) filter (is_fraud) / count(*) as fraud_rate
+    count(*) filter (where is_fraud) as fraud_count,
+    ifnull(sum(amount) filter (where is_fraud), 0) as fraud_value,
+    count(*) filter (where is_fraud) / count(*) as fraud_rate
 from {{ ref('int_transactions__enriched') }}
 group by sim_day, type
 order by sim_day
