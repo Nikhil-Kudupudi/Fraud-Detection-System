@@ -7,13 +7,12 @@ SOURCE_DELIVERY_S3 = "s3://fraud-data-shared-bucket/source_delivery"
 # Client deliveries go to S3. Set PAYSIM_DATA_DIR (e.g. paysim_data) to write locally instead.
 OUT_DIR = os.environ.get("PAYSIM_DATA_DIR", SOURCE_DELIVERY_S3)
 
-# Pipeline lake, one bucket, both targets in S3. Client data is read from source_delivery.
-# DBT_TARGET picks the target (dbt reads the same variable). dev lives under /dev so it never overwrites prod.
+# DBT_TARGET picks the target (dbt reads the same variable).
+# shortcut: dev only. The Databricks profile has no prod output and silver/gold schemas are shared,
+# so a prod run would write bronze then fail in dbt. Add prod with its own catalog before enabling it.
 TARGET = os.environ.get("DBT_TARGET", "dev")
-assert TARGET in ("dev", "prod"), f"DBT_TARGET must be dev or prod, got {TARGET!r}"
+assert TARGET == "dev", f"only DBT_TARGET=dev is supported, got {TARGET!r}"
 PIPELINE_BUCKET = "s3://fraud-detection-pipeline-nikhil"
-LAKE_ROOT = PIPELINE_BUCKET if TARGET == "prod" else f"{PIPELINE_BUCKET}/dev"  # same rule in dbt_pipeline/macros/lake_root.sql
+LAKE_ROOT = f"{PIPELINE_BUCKET}/dev"
 SOURCE_GLOB = f"{SOURCE_DELIVERY_S3}/created_at=*/*.parquet"
-BRONZE_DIR = f"{LAKE_ROOT}/bronze"
-SILVER_DIR = f"{LAKE_ROOT}/silver"
-GOLD_DIR = f"{LAKE_ROOT}/gold"
+BRONZE_DIR = f"{LAKE_ROOT}/bronze"  # Databricks source fraud_detection.bronze.raw_transactions reads this path

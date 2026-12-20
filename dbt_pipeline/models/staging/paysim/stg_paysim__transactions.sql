@@ -14,5 +14,5 @@ select
     nameDest as receiver_account_id,
     cast(isFraud as boolean) as is_fraud,
     cast(isFlaggedFraud as boolean) as is_flagged,
-    * except (amount)
+    * except (_row_num, amount, oldbalanceOrg, newbalanceOrig, oldbalanceDest, newbalanceDest, nameOrig, nameDest, isFraud, isFlaggedFraud)
 from source

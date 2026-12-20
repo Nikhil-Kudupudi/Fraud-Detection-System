@@ -1,7 +1,11 @@
 """Orchestration: bronze ingestion (Python), then `dbt build` (models + tests).
 
-dbt runs in memory and its on-run-end hook (macros/export_to_lake.sql) writes silver and gold to S3,
-only if every model and test passed. Nothing is stored locally.
+Bronze is parquet in S3 (DuckDB). dbt builds silver and gold as tables in Databricks (catalog fraud_detection),
+using the profile in ~/.dbt/profiles.yml.
+
+shortcut: tables go live before their tests run. A failing test (e.g. the gold reconciliation) leaves
+the bad table in place. Upgrade to write-audit-publish (build in a staging schema, test, then swap)
+before anyone reads gold for decisions.
 """
 import shutil
 import subprocess
@@ -23,7 +27,7 @@ def run_dbt():
 def run_all():
     print(f"=== Bronze: loading raw data (target {TARGET}, lake {LAKE_ROOT}) ===")
     run_bronze_data()
-    print("=== dbt build: staging -> intermediate (silver) -> marts (gold), tests, export to S3 ===")
+    print("=== dbt build: staging -> intermediate (silver) -> marts (gold), tests on Databricks ===")
     run_dbt()
     print("Pipeline finished: bronze -> silver -> gold.")
 
