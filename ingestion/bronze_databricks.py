@@ -1,36 +1,31 @@
 import pyspark.sql.functions as f
-from delta.tables import DeltaTable
 
 source_path = "s3://fraud-data-shared-bucket/source_delivery/"
-bronze_path = "s3://fraud-detection-pipeline-nikhil/bronze"
+bronze_table = "fraud_detection.bronze.raw_transactions"
 
-# 1. Read incoming client delivery and stamp ingestion metadata
-incoming_df = (
-    spark.read.parquet(source_path)
-    .withColumn("ingested_at_source", f.current_timestamp())
-    .withColumn("ingested_date", f.current_date())
-    # Guard against duplicate created_at rows inside the same source batch
-    .dropDuplicates(["created_at"])
-)
+# 1. Read the client data
+incoming_df = spark.read.parquet(source_path)
 
-# 2. If Delta table already exists at bronze_path, MERGE only new records.
-#    Otherwise, initialize the Delta table on the first run.
-if DeltaTable.isDeltaTable(spark, bronze_path):
-    bronze_table = DeltaTable.forPath(spark, bronze_path)
-    (
-        bronze_table.alias("target")
-        .merge(
-            incoming_df.alias("source"),
-            "target.created_at = source.created_at"
-        )
-        .whenNotMatchedInsertAll()
-        .execute()
+# 2. If the bronze table exists, keep only rows whose created_at is NOT in bronze
+if spark.catalog.tableExists(bronze_table):
+    existing_keys = (
+        spark.table(bronze_table)
+        .select("created_at")
+        .distinct()
     )
+    new_rows_df = incoming_df.join(existing_keys, on="created_at", how="left_anti")
 else:
-    (
-        incoming_df.write
-        .format("delta")
-        .partitionBy("ingested_date", "type", "isFraud")
-        .mode("overwrite")
-        .save(bronze_path)
-    )
+    # First run: table doesn't exist yet, so keep all rows
+    new_rows_df = incoming_df
+
+# 3. Add ingested_at = current_date()
+new_rows_df = new_rows_df.withColumn("ingested_at", f.current_date())
+
+# 4. Append the rows to the Unity Catalog bronze Delta table (no merge)
+(
+    new_rows_df.write
+    .format("delta")
+    .partitionBy("ingested_at", "type", "isFraud")
+    .mode("append")
+    .saveAsTable(bronze_table)
+)
