@@ -1,0 +1,6 @@
+models:
+  - name: int_transactions__enriched
+    description: Silver transactions, Databricks table fraud_detection.silver.int_transactions__enriched.
+    columns:
+      - name: txn_id
+        data_tests: [not_null, unique]  # bronze continues _row_num across loads, so a duplicate means a file was loaded twice

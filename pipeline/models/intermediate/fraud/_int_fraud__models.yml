@@ -1,6 +1,0 @@
-models:
-  - name: int_transactions__enriched
-    description: Silver transactions. Exported to <lake>/silver partitioned by sim_day.
-    columns:
-      - name: txn_id
-        data_tests: [not_null, unique]

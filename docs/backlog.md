@@ -13,13 +13,13 @@ paysim_data/dataset.csv            # source (keep out of git)
 <lake>/silver/                     # typed, cleaned, enriched, partitioned by sim_day
 <lake>/silver/dq_results/          # ⬜ not built yet: one row per DQ check run
 <lake>/gold/<table>.parquet        # one file per gold table, read by the dashboard
-pipeline/bronze.py                 # ingestion (Python)
-pipeline/dbt_project.yml           # dbt project root; profiles.yml: dev (local) / prod (S3)
-pipeline/models/staging/paysim/    # source + stg_paysim__transactions (rename, cast)
-pipeline/models/intermediate/fraud/  # int_transactions__enriched = silver
-pipeline/models/marts/{fraud,data_quality}/  # gold tables
-pipeline/tests/*.sql               # singular dbt tests: return failing rows
-pipeline/run_all.py                # orchestration: bronze -> dbt build -> export
+ingestion/bronze.py                # ingestion (Python)
+dbt_pipeline/dbt_project.yml      # dbt project root; profiles.yml: dev (local) / prod (S3)
+dbt_pipeline/models/staging/paysim/  # source + stg_paysim__transactions (rename, cast)
+dbt_pipeline/models/intermediate/fraud/  # int_transactions__enriched = silver
+dbt_pipeline/models/marts/{fraud,data_quality}/  # gold tables
+dbt_pipeline/tests/*.sql          # singular dbt tests: return failing rows
+dbt_pipeline/run_all.py           # orchestration: bronze -> dbt build -> export
 dashboard/app.py
 tests/test_all.py                  # pytest: runs the whole pipeline
 ```
@@ -39,7 +39,7 @@ tests/test_all.py                  # pytest: runs the whole pipeline
 - Passed through from bronze: `step`, `type`, `_source_file`, `ingested_at_source`.
 - ⬜ `silver.dq_results`: check name, rows failed, % failed, run timestamp.
 
-**Gold: business-ready tables** (dbt model in `pipeline/models/marts/`, DuckDB table `gold.<name>`, exported to `<lake>/gold/<name>.parquet`; the `gold_` prefixes below are the old names).
+**Gold: business-ready tables** (dbt model in `dbt_pipeline/models/marts/`, DuckDB table `gold.<name>`, exported to `<lake>/gold/<name>.parquet`; the `gold_` prefixes below are the old names).
 | Table | Grain (built) | Answers | Status |
 |---|---|---|---|
 | `gold_fraud_by_type` | type | Q1, Q2, Q3 | ✅ |
@@ -56,7 +56,7 @@ tests/test_all.py                  # pytest: runs the whole pipeline
 
 ### E0: Project setup
 - ✅ **T0.1** `git init`, `.gitignore` (`.venv/`, `node_modules/`, `paysim_data/*.csv`, `lake/`, `*.duckdb`). *Done when:* clean `git status`, CSV not tracked.
-- 🟡 **T0.2** Create the folder layout above and a `pipeline/run_all.py` entry point. *Done when:* `uv run python -m pipeline.run_all` runs. *Gap:* no `tests/` folder.
+- 🟡 **T0.2** Create the folder layout above and a `dbt_pipeline/run_all.py` entry point. *Done when:* `uv run python -m dbt_pipeline.run_all` runs. *Gap:* no `tests/` folder.
 - 🟡 **T0.3** Add dependencies: `pytest`, `streamlit`, `plotly` on Python 3.14. *Done when:* `uv sync` succeeds. *Gap:* `streamlit` added; `pytest` and `plotly` not added (dashboard uses Streamlit's built-in charts).
 
 ### E1: Bronze ingestion (depends on E0)
