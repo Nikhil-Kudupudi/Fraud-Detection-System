@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaySim pipeline workflow</title>
+<meta name="claude:search" content="A one-page map of a fraud analytics data pipeline: client deliveries land in S3, a Python ingestion step copies new files to bronze, and dbt builds silver and gold tables on Databricks. Shows each stage's queries, where tests run, measured run times and a numbered watch list of bottlenecks and failure points. A medallion architecture diagram and runbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1513);--ink:light-dark(#10201c,#e8efe9);--mute:light-dark(#4a5c57,#a9bab4);--line:light-dark(#d6e0dc,#24352f);--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f3f7f5,#12201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25}
+p{max-width:70ch;margin:0 0 1em}
+a{color:inherit}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 1em}
+pre code{overflow-wrap:normal}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--g);color:#fff}
+.hero p{color:var(--lime)}
+.hero p.lead{font-size:18px;color:#fff}
+.scroll{overflow-x:auto}
+.dia{overflow-x:auto;margin-top:24px}
+.dia svg{display:block;width:100%;min-width:900px;height:auto}
+figcaption{font-size:14px;color:var(--lime);margin-top:10px;max-width:none}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+@media(max-width:900px){nav{position:static}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px}
+.stage{border-top:4px solid var(--g);padding-top:16px}
+:root[data-theme=dark] .stage{border-color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stage{border-color:var(--lime)}}
+dl{margin:0 0 1em;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 12px}
+dt{font-weight:600;color:var(--mute)}dd{margin:0}
+ul{margin:0 0 1em;padding-left:1.2em}li{margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--lime);color:var(--g)}
+.tag.no{background:var(--coral);color:#2a0d07}
+.r{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--coral);color:#2a0d07;font-size:13px;font-weight:700;vertical-align:1px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute)}
+.steps{list-style:none;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--card);border-radius:8px;padding:14px 16px;margin:0}
+.steps li b{font-family:"Inter Tight",Inter,sans-serif}
+.steps .ts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.when{font-size:13px;color:var(--mute);white-space:nowrap}
+.bars{display:grid;gap:14px;max-width:900px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+.bar i{display:block;height:28px;border-radius:4px;background:var(--g);min-width:3px}
+:root[data-theme=dark] .bar i{background:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:var(--lime)}}
+.bar i.old{background:var(--coral)}
+.bar span{font-size:15px}.bar em{font-style:normal;font-weight:600;margin-left:8px;white-space:nowrap}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.bar{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero" id="flow">
+<div class="in">
+<h1>A delivery reaches gold in two runs: bronze.py, then dbt build</h1>
+<p class="lead">The client drops one Parquet file a day in S3. <code>bronze.py</code> copies only the new files into bronze. <code>dbt build</code> then rebuilds silver and gold on Databricks and runs the tests along the way.</p>
+<p>Lime badges mark where tests run. Coral numbers are the watch list: the places a bottleneck or silent error will appear first.</p>
+
+<figure class="dia">
+<svg viewBox="0 0 1160 470" role="img" aria-label="Pipeline flow: client simulator writes delivery files to S3; bronze.py copies new files to bronze parquet in S3; a Databricks external table reads bronze; dbt builds a staging view, an enriched silver table, and seven gold tables; tests run on silver and gold.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+<marker id="l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6f5c8"/></marker>
+</defs>
+<g font-family="Inter, system-ui, sans-serif">
+<g font-family="Inter Tight, Inter, sans-serif" font-weight="700" font-size="16" fill="#e6f5c8" text-anchor="middle">
+<text x="115" y="26">Delivery</text><text x="335" y="26">Bronze</text><text x="635" y="26">Silver</text><text x="992" y="26">Gold</text>
+</g>
+<g fill="rgba(255,255,255,.05)" stroke="rgba(230,245,200,.35)" stroke-dasharray="4 4">
+<rect x="10" y="40" width="820" height="106" rx="10"/>
+<rect x="10" y="156" width="420" height="110" rx="10"/>
+<rect x="230" y="278" width="920" height="182" rx="10"/>
+</g>
+<g font-size="12" fill="#e6f5c8" opacity=".8">
+<text x="770" y="56" text-anchor="end">runs the code: GitHub Actions + your laptop</text>
+<text x="420" y="171" text-anchor="end">AWS S3</text>
+<text x="1110" y="295" text-anchor="end">Databricks · catalog fraud_detection</text>
+</g>
+<g fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.6)">
+<rect x="20" y="64" width="190" height="70" rx="6"/>
+<rect x="250" y="64" width="170" height="70" rx="6"/>
+<rect x="450" y="64" width="370" height="70" rx="6"/>
+<rect x="20" y="176" width="190" height="80" rx="6"/>
+<rect x="250" y="176" width="170" height="80" rx="6"/>
+<rect x="250" y="315" width="170" height="80" rx="6"/>
+<rect x="450" y="315" width="175" height="80" rx="6"/>
+<rect x="645" y="315" width="175" height="80" rx="6"/>
+<rect x="845" y="306" width="140" height="30" rx="5"/><rect x="1000" y="306" width="140" height="30" rx="5"/>
+<rect x="845" y="342" width="140" height="30" rx="5"/><rect x="1000" y="342" width="140" height="30" rx="5"/>
+<rect x="845" y="378" width="140" height="30" rx="5"/><rect x="1000" y="378" width="140" height="30" rx="5"/>
+<rect x="845" y="414" width="140" height="30" rx="5"/>
+</g>
+<g fill="#fff" font-weight="600" font-size="13">
+<text x="32" y="88">Client simulator</text>
+<text x="262" y="88">bronze.py</text>
+<text x="462" y="88">dbt build</text>
+<text x="32" y="200">source_delivery</text>
+<text x="262" y="200">bronze parquet</text>
+<text x="262" y="339" font-size="12">bronze.raw_transactions</text>
+<text x="462" y="339" font-size="12">stg_paysim__transactions</text>
+<text x="657" y="339" font-size="12">int_transactions__enriched</text>
+</g>
+<g fill="#e6f5c8" font-size="11.5">
+<text x="32" y="106">source_faker.py</text><text x="32" y="122">GitHub Actions, daily 01:00 UTC</text>
+<text x="262" y="106">DuckDB, on your laptop</text><text x="262" y="122">loads new files only</text>
+<text x="462" y="106">laptop → Databricks SQL warehouse</text><text x="462" y="122">builds each model, then tests it, then its children</text>
+<text x="32" y="218">shared client bucket</text><text x="32" y="234">created_at=…/batch_*.parquet</text>
+<text x="262" y="218">pipeline bucket, /dev/bronze</text><text x="262" y="234">ingested_at_source/type/isFraud</text>
+<text x="262" y="357">external table over S3</text><text x="262" y="373">registered once, by hand</text>
+<text x="462" y="357">silver · view</text><text x="462" y="373">rename + cast only</text>
+<text x="657" y="357">silver · Delta table</text><text x="657" y="373">time, business, DQ flags</text>
+</g>
+<g fill="#fff" font-size="12">
+<text x="857" y="325">fraud_by_type</text><text x="1012" y="325">kpi_daily</text>
+<text x="857" y="361">kpi_hourly_risk</text><text x="1012" y="361">amount_band_profile</text>
+<text x="857" y="397">fraud_patterns</text><text x="1012" y="397">rule_performance</text>
+<text x="857" y="433">dq_scorecard</text>
+</g>
+<g stroke="#fff" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<line x1="115" y1="134" x2="115" y2="174"/>
+<polyline points="210,216 230,216 230,99 248,99"/>
+<line x1="335" y1="134" x2="335" y2="174"/>
+<line x1="335" y1="256" x2="335" y2="313"/>
+<line x1="420" y1="355" x2="448" y2="355"/>
+<line x1="625" y1="355" x2="643" y2="355"/>
+<line x1="820" y1="355" x2="843" y2="355"/>
+</g>
+<line x1="635" y1="134" x2="635" y2="303" stroke="#e6f5c8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#l)"/>
+<g fill="#e6f5c8" font-size="11.5">
+<text x="122" y="153">1 file / day</text>
+<text x="342" y="153">appends part_&lt;uuid&gt; files</text>
+<text x="342" y="292">read in place</text>
+<text x="642" y="222">runs the SQL</text>
+</g>
+<g font-size="12" font-weight="600">
+<rect x="645" y="404" width="175" height="26" rx="13" fill="#e6f5c8"/><text x="732" y="421" text-anchor="middle" fill="#00463c">4 tests on silver</text>
+<rect x="1000" y="416" width="140" height="26" rx="13" fill="#e6f5c8"/><text x="1070" y="433" text-anchor="middle" fill="#00463c">1 test on gold</text>
+<rect x="250" y="404" width="170" height="26" rx="13" fill="#ff6f59"/><text x="335" y="421" text-anchor="middle" fill="#2a0d07">no tests on bronze</text>
+</g>
+<g font-size="12" font-weight="700" text-anchor="middle">
+<circle cx="210" cy="176" r="11" fill="#ff6f59"/><text x="210" y="180" fill="#2a0d07">2</text>
+<circle cx="396" cy="64" r="11" fill="#ff6f59"/><text x="396" y="68" fill="#2a0d07">8</text>
+<circle cx="420" cy="64" r="11" fill="#ff6f59"/><text x="420" y="68" fill="#2a0d07">1</text>
+<circle cx="420" cy="315" r="11" fill="#ff6f59"/><text x="420" y="319" fill="#2a0d07">3</text>
+<circle cx="820" cy="315" r="11" fill="#ff6f59"/><text x="820" y="319" fill="#2a0d07">4</text>
+<circle cx="796" cy="64" r="11" fill="#ff6f59"/><text x="796" y="68" fill="#2a0d07">6</text>
+<circle cx="820" cy="64" r="11" fill="#ff6f59"/><text x="820" y="68" fill="#2a0d07">5</text>
+<circle cx="1140" cy="306" r="11" fill="#ff6f59"/><text x="1140" y="310" fill="#2a0d07">7</text>
+</g>
+</g>
+</svg>
+<figcaption>Solid arrows are data moving. The dashed arrow is dbt sending SQL to Databricks: the data never leaves Databricks for silver and gold.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#stages">Stages</a><a href="#gold">Gold tables</a><a href="#tests">Tests</a><a href="#times">Run times</a><a href="#watch">Watch list</a><a href="#run">Run it</a>
+</div></nav>
+
+<section class="band" id="stages">
+<div class="in">
+<h2>Each stage owns one job and one place in storage</h2>
+<p class="note">Counts and timings are from the runs on 2026-12-20: 4 delivery files, 6,392,620 rows.</p>
+<div class="cols">
+
+<article class="stage">
+<h3>Delivery: the client sends a file</h3>
+<dl>
+<dt>Code</dt><dd><code>data_simulation/source_faker.py</code></dd>
+<dt>Runs</dt><dd>GitHub Actions <code>Data delivery</code>, cron <code>0 1 * * *</code> (01:00 UTC), AWS login by OIDC. Files so far landed around 05:30 UTC: GitHub can delay scheduled runs.</dd>
+<dt>Writes</dt><dd><code>s3://fraud-data-shared-bucket/source_delivery/created_at=YYYY-MM-DD/batch_HHMMSS_&lt;µs&gt;.parquet</code></dd>
+</dl>
+<ul>
+<li>Raw PaySim columns plus <code>created_at</code>. <code>isFraud</code> and <code>isFlaggedFraud</code> come from the trained model.</li>
+<li>Today: one backfill of 6,362,620 rows (186 MB) and three daily files of 10,000 rows.</li>
+</ul>
+<p><span class="tag no">no check</span> Nothing confirms that today's file arrived. See <span class="r">2</span></p>
+</article>
+
+<article class="stage">
+<h3>Bronze: copy new files, add lineage</h3>
+<dl>
+<dt>Code</dt><dd><code>ingestion/bronze.py</code> + <code>ingestion/00_init.sql</code> (S3 secret)</dd>
+<dt>Runs</dt><dd>DuckDB on your laptop, by hand or from <code>run_all.py</code></dd>
+<dt>Writes</dt><dd><code>s3://fraud-detection-pipeline-nikhil/dev/bronze/ingested_at_source=…/type=…/isFraud=…/part_&lt;uuid&gt;.parquet</code></dd>
+</dl>
+<ol>
+<li>List the source files and read which <code>_source_file</code> names bronze already holds.</li>
+<li>Read only the new files. If there are none, stop: nothing is uploaded.</li>
+<li>Add <code>_row_num</code> (continues from the highest in bronze), <code>_source_file</code> and <code>ingested_at_source</code> (today).</li>
+<li>Append partitioned Parquet with unique file names, so a same-day rerun never overwrites.</li>
+</ol>
+<p><b>One-time setup:</b> <code>fraud_detection.bronze.raw_transactions</code> is an external table over that S3 path, created by hand in Databricks. New partitions appeared without <code>REPAIR TABLE</code> on 2026-12-20. The statement is not in the repo. See <span class="r">3</span></p>
+</article>
+
+<article class="stage">
+<h3>Silver: rename, then enrich and flag</h3>
+<dl>
+<dt>Code</dt><dd><code>dbt_pipeline/models/staging</code>, <code>models/intermediate</code></dd>
+<dt>Runs</dt><dd>dbt on the Databricks SQL warehouse, schema <code>silver</code></dd>
+</dl>
+<p><b>Staging view</b> <code>stg_paysim__transactions</code>: 1:1 with bronze, names and types only.</p>
+<ul>
+<li><code>_row_num</code> → <code>txn_id</code></li>
+<li><code>amount</code> and the four balances → <code>decimal(18,2)</code>, renamed to <code>sender_/receiver_balance_before/after_txn</code></li>
+<li><code>nameOrig</code>, <code>nameDest</code> → <code>sender_account_id</code>, <code>receiver_account_id</code></li>
+<li><code>isFraud</code>, <code>isFlaggedFraud</code> → boolean <code>is_fraud</code>, <code>is_flagged</code></li>
+</ul>
+<p><b>Intermediate table</b> <code>int_transactions__enriched</code> (Delta, Iceberg-readable). Every bronze row is kept; bad rows are flagged, never dropped.</p>
+<ul>
+<li>Time: <code>sim_day</code>, <code>sim_date</code>, <code>hour_of_day</code>, <code>is_night</code></li>
+<li>Business: <code>dest_type</code>, <code>amount_band</code>, <code>drains_origin</code>, <code>daily_cap_amount</code>, <code>is_daily_cap_amount</code>, balance errors</li>
+<li>Data quality: <code>dq_zero_amount</code>, <code>dq_orig_balance_mismatch</code>, <code>dq_merchant_no_balance</code></li>
+</ul>
+<p>Rebuilt from all of bronze on every run. See <span class="r">4</span></p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="band" id="gold" style="background:var(--card)">
+<div class="in">
+<h2>Gold: seven tables, each answers named business questions</h2>
+<p>All read only <code>int_transactions__enriched</code>, in schema <code>gold</code>, rebuilt in full each run. They build in parallel, about 5 seconds each.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Table</th><th>One row per</th><th>Answers</th><th>Key columns</th></tr></thead>
+<tbody id="gt"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="tests">
+<div class="in">
+<h2>Tests run between builds, but after the table they check is replaced</h2>
+<p>dbt build works in dependency order: build a model, test it, then build its children. A failing test stops the children, but the table it tested is already live. See <span class="r">5</span></p>
+<ol class="steps">
+<li><span class="when">5.6 s</span><div><b>Build</b> <code>silver.stg_paysim__transactions</code> (view)</div></li>
+<li><span class="when">12.3 s</span><div><b>Build</b> <code>silver.int_transactions__enriched</code> (table)</div></li>
+<li><span class="when">~4 s</span><div><b>Test silver</b>: these must pass before gold builds</div>
+<div class="ts"><span class="tag">not_null(txn_id)</span><span class="tag">unique(txn_id): catches a file loaded twice</span><span class="tag">silver rows = bronze rows</span><span class="tag">fraud only in TRANSFER, CASH_OUT</span></div></li>
+<li><span class="when">~5 s</span><div><b>Build</b> the 7 gold tables in parallel</div></li>
+<li><span class="when">0.6 s</span><div><b>Test gold</b>: fraud count and total value in <code>fraud_by_type</code> match silver</div>
+<div class="ts"><span class="tag">fraud_by_type reconciles to silver</span></div></li>
+</ol>
+<p><b>Not tests:</b> <code>dq_scorecard</code> measures bad rows but never fails a run. Bronze has no dbt test; its only guard is the file-name check in <code>bronze.py</code>.</p>
+</div>
+</section>
+
+<section class="band" id="times" style="background:var(--card)">
+<div class="in">
+<h2>Bronze went from minutes to seconds; silver is now the slowest step</h2>
+<div class="bars" id="bars"></div>
+<p class="note" style="margin-top:16px">The old bronze run re-uploaded all 280 MB from the laptop each time. Reading and writing locally took about 10 seconds; the rest was upload.</p>
+</div>
+</section>
+
+<section class="band" id="watch">
+<div class="in">
+<h2>Watch list: where it breaks first as data grows</h2>
+<p>Numbers match the coral markers on the diagram.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>#</th><th>Where</th><th>What goes wrong</th><th>How you would notice</th><th>Guard today</th></tr></thead>
+<tbody id="wl"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="run" style="background:var(--card)">
+<div class="in">
+<h2>Run it</h2>
+<div class="cols">
+<div>
+<div class="cp"><h3 style="margin:0">Both steps</h3><button type="button" data-c="c1">Copy</button></div>
+<pre><code id="c1">uv run python -m dbt_pipeline.run_all</code></pre>
+</div>
+<div>
+<div class="cp"><h3 style="margin:0">One step at a time</h3><button type="button" data-c="c2">Copy</button></div>
+<pre><code id="c2">uv run python -m ingestion.bronze      # prints {file: rows} loaded, {} if nothing new
+cd dbt_pipeline && uv run dbt build --target dev</code></pre>
+</div>
+</div>
+<p class="note">dev only: <code>utils/paths.py</code> refuses <code>DBT_TARGET=prod</code> until prod has its own catalog.</p>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gold=[
+['fraud_by_type','type','Q1–Q3: volume, fraud count and rate, value exposure','txn_count, fraud_count, fraud_rate, value_exposure_ratio'],
+['kpi_daily','sim_day × type','Q4: daily trend, flags days after 17','fraud_count, fraud_value, fraud_rate, is_post_day17'],
+['kpi_hourly_risk','hour_of_day','Q5: which hours carry most fraud','txn_count, fraud_count, fraud_rate'],
+['amount_band_profile','amount_band × is_fraud','Q6: fraud size against legit, count at the 10M cap','txn_count, txn_value, at_cap_count'],
+['fraud_patterns','one row','Q7: share of fraud that drains the account or hits the cap','drains_origin_share, at_cap_share'],
+['rule_performance','rule_name','Q8–Q10: what each detection rule catches and misses','TP, FP, FN, TN, precision, recall, alert_count'],
+['dq_scorecard','one row','Q12–Q13: bad rows per check, bronze vs silver rows','flagged_any_count, rows_missing_in_silver']];
+document.getElementById('gt').innerHTML=gold.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const bars=[['bronze.py, old full reload',180,'3 min +',1],['bronze.py, one new file',4.1,'4.1 s'],['bronze.py, nothing new',1.9,'1.9 s'],['dbt build, all 14 steps',46.8,'46.8 s'],['of which the silver table',12.3,'12.3 s']];
+document.getElementById('bars').innerHTML=bars.map(([n,v,l,o])=>`<div class="bar"><span>${esc(n)}</span><div style="display:flex;align-items:center"><i class="${o?'old':''}" style="width:${v/180*85}%"></i><em>${esc(l)}</em></div></div>`).join('');
+
+const watch=[
+[1,'bronze.py upload','A crash halfway leaves part of a file in bronze; the next run sees the name and skips the rest for good.','Rows per _source_file in bronze below the delivered count','None (shortcut in code)'],
+[2,'Delivery','The cron fails; bronze.py prints {} exactly as on a quiet day.','No created_at folder for today in source_delivery','None'],
+[3,'Bronze table','The external table was created by hand; rebuild the workspace and nobody knows the statement.','Source not found errors after a workspace change','None: the DDL is not in the repo'],
+[4,'Silver table','Rebuilt from all of bronze every run; time and warehouse cost grow with every delivery.','12.3 s today, rising each day','None: next fix is an incremental model'],
+[5,'dbt build','A failing test leaves the bad table it tested live for anyone reading it.','dbt build fails after a table was already replaced','Children are skipped'],
+[6,'dbt login','OAuth opens a browser, so a scheduled run cannot sign in.','A cron or CI run hangs at sign-in','Runs only by hand'],
+[7,'kpi_daily, daily cap','Grouped by sim_day, not sim_date, so day 1 of every delivery is summed together.','Day 1 totals grow with each daily file','None: decide if per-delivery days were meant'],
+[8,'Laptop link','Upload runs at about 13 Mbit/s (inferred), so a new backfill takes minutes again.','A big delivery makes bronze.py slow','Only new files move']];
+document.getElementById('wl').innerHTML=watch.map(r=>`<tr><td><span class="r">${r[0]}</span></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+
+for(const b of document.querySelectorAll('button[data-c]'))b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copied'}catch{b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1500)});
+}
+</script>
+</body>
+</html>
