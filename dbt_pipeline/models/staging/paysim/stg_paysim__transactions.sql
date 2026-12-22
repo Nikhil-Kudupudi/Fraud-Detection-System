@@ -4,7 +4,9 @@ with source as (
 )
 
 select
-    _row_num as txn_id,
+    -- PaySim has no natural id: hash the fields that identify a transaction (labels excluded so a relabel keeps the id)
+    sha2(concat_ws('||', step, type, amount, nameOrig, oldbalanceOrg, newbalanceOrig,
+                   nameDest, oldbalanceDest, newbalanceDest, created_at), 256) as txn_id,
     cast(amount as decimal(18, 2)) as amount,
     cast(oldbalanceOrg as decimal(18, 2)) as sender_balance_before_txn,
     cast(newbalanceOrig as decimal(18, 2)) as sender_balance_after_txn,
@@ -14,5 +16,5 @@ select
     nameDest as receiver_account_id,
     cast(isFraud as boolean) as is_fraud,
     cast(isFlaggedFraud as boolean) as is_flagged,
-    * except (_row_num, amount, oldbalanceOrg, newbalanceOrig, oldbalanceDest, newbalanceDest, nameOrig, nameDest, isFraud, isFlaggedFraud)
+    * except (amount, oldbalanceOrg, newbalanceOrig, oldbalanceDest, newbalanceDest, nameOrig, nameDest, isFraud, isFlaggedFraud)
 from source
