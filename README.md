@@ -29,6 +29,26 @@ fraud_detection.gold            Databricks tables
 
 Layer contracts and the gold table list are in [docs/backlog.md](docs/backlog.md#layer-contracts).
 
+## Tech stack
+
+| Area | Tools | Where in the repo |
+|---|---|---|
+| **Ingestion** | PySpark on Databricks (serverless): reads client Parquet, appends new `created_at` dates to bronze | `ingestion/bronze_databricks.py` |
+| | DuckDB + Polars: earlier local bronze loader and the data simulator | `ingestion/bronze.py`, `data_simulation/` |
+| **Storage** | AWS S3: client deliveries and the lake | `utils/paths.py` |
+| **Table format** | Delta Lake (bronze, silver, gold) | `bronze_databricks.py`, `dbt_project.yml` |
+| | Iceberg: `table_format: iceberg` on the silver (intermediate) layer only | `dbt_pipeline/dbt_project.yml` |
+| **Transformation** | dbt + SQL on Databricks: staging, intermediate (silver), marts (gold), tests | `dbt_pipeline/` |
+| **Orchestration** | Apache Airflow DAG submitting Databricks runs (in progress) | `dags/etl_dag.py`, `docker-compose.yaml` |
+| | GitHub Actions: daily data-delivery simulation (AWS OIDC) | `.github/workflows/` |
+| **ML** | scikit-learn model that labels simulated data | `ml/` |
+| **Tooling** | Git and GitHub, uv, pytest | `pyproject.toml` |
+
+> **Status notes**
+> - Airflow DAG: the `silver` and `gold` tasks currently run the bronze script. They are placeholders for dbt. No task order is set yet.
+> - Iceberg is set in config only. Confirm it builds on your Databricks workspace before listing it as proven.
+> - DuckDB is no longer used for bronze on the Databricks path. It is not used for querying silver or gold.
+
 ## Quick start
 
 Requires Python 3.14 and [uv](https://docs.astral.sh/uv/).
