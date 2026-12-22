@@ -13,3 +13,10 @@ dbt_pipeline/.user.yml
 
 # graphify
 graphify-out/
+
+*.env
+
+# airflow (docker compose)
+logs/
+config/airflow.cfg
+get-docker.sh
