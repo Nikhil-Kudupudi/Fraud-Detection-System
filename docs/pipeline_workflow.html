@@ -227,7 +227,7 @@ button:focus-visible,nav a:focus-visible{outline:3px solid var(--coral);outline-
 <li><code>nameOrig</code>, <code>nameDest</code> → <code>sender_account_id</code>, <code>receiver_account_id</code></li>
 <li><code>isFraud</code>, <code>isFlaggedFraud</code> → boolean <code>is_fraud</code>, <code>is_flagged</code></li>
 </ul>
-<p><b>Intermediate table</b> <code>int_transactions__enriched</code> (Delta, Iceberg-readable). Every bronze row is kept; bad rows are flagged, never dropped.</p>
+<p><b>Intermediate table</b> <code>int_transactions__enriched</code> (Delta). Every bronze row is kept; bad rows are flagged, never dropped.</p>
 <ul>
 <li>Time: <code>sim_day</code>, <code>sim_date</code>, <code>hour_of_day</code>, <code>is_night</code></li>
 <li>Business: <code>dest_type</code>, <code>amount_band</code>, <code>drains_origin</code>, <code>daily_cap_amount</code>, <code>is_daily_cap_amount</code>, balance errors</li>

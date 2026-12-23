@@ -42,15 +42,11 @@ Layer contracts and the gold table list are in [docs/backlog.md](docs/backlog.md
 | | Polars: the data simulator | `data_simulation/` |
 | **Storage** | AWS S3: client deliveries and the lake | `utils/paths.py` |
 | **Table format** | Delta Lake (bronze, silver, gold) | `bronze_databricks.py`, `dbt_project.yml` |
-| | Iceberg: `table_format: iceberg` on the silver (intermediate) layer only | `dbt_pipeline/dbt_project.yml` |
 | **Transformation** | dbt + SQL on Databricks: staging, intermediate (silver), marts (gold), tests | `dbt_pipeline/` |
 | **Orchestration** | Apache Airflow DAG (`@daily`) submitting one Databricks run: bronze → silver → gold | `dags/etl_dag.py`, `docker-compose.yaml` |
 | | GitHub Actions: daily data-delivery simulation (AWS OIDC) | `.github/workflows/` |
 | **ML** | scikit-learn model that labels simulated data | `ml/` |
 | **Tooling** | Git and GitHub, uv, pytest | `pyproject.toml` |
-
-> **Status notes**
-> - Iceberg is set in config only. Confirm it builds on your Databricks workspace before listing it as proven.
 
 ## Quick start
 

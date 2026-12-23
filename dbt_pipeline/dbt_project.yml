@@ -17,7 +17,6 @@ models:
     intermediate:
       +materialized: table
       +schema: silver
-      +table_format: iceberg
       +file_format: delta
     marts:
       +materialized: table
