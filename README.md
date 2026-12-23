@@ -13,6 +13,10 @@ The gold tables answer the business questions in [docs/business_questions.md](do
 
 ## Architecture
 
+![Fraud Detection System architecture and workflow](docs/architecture/fraud-detection-architecture.png)
+
+*Workflow: GitHub Actions cron → S3 (AWS OIDC) → Airflow on EC2 → one Databricks job → bronze → silver → gold, with run metrics, a dashboard and alerts. Source: [docs/architecture/fraud-detection-architecture.html](docs/architecture/fraud-detection-architecture.html).*
+
 ```
 s3://fraud-data-shared-bucket/source_delivery/   client Parquet deliveries
         │  Airflow etl_dag (@daily) → Databricks run, task `bronze`
