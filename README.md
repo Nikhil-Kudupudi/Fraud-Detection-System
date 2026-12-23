@@ -1,6 +1,6 @@
 # Fraud Detection System
 
-A medallion data pipeline (Bronze → Silver → Gold) for fraud analytics on the PaySim synthetic mobile-money dataset (6.36 M transactions, ~31 simulated days). Bronze is Parquet in S3 written by DuckDB; silver and gold are dbt models on Databricks, following production data-engineering practices: layer contracts, data-quality checks, reconciliation tests and reproducible full rebuilds.
+A medallion data pipeline (Bronze → Silver → Gold) for fraud analytics on the PaySim synthetic mobile-money dataset (6.36 M transactions, ~31 simulated days). Bronze is a Unity Catalog Delta table written by PySpark on Databricks; silver and gold are dbt models on Databricks; Airflow triggers the whole run daily, following production data-engineering practices: layer contracts, data-quality checks, reconciliation tests and reproducible full rebuilds.
 
 ## What it answers
 
@@ -14,16 +14,17 @@ The gold tables answer the business questions in [docs/business_questions.md](do
 ## Architecture
 
 ```
-paysim_data/dataset.csv
-        │  ingestion/bronze.py  raw copy + lineage columns (_row_num, _source_file, ingest date)
+s3://fraud-data-shared-bucket/source_delivery/   client Parquet deliveries
+        │  Airflow etl_dag (@daily) → Databricks run, task `bronze`
+        │  ingestion/bronze_databricks.py  PySpark: append new created_at dates + ingested_at
         ▼
-<lake>/bronze/                  Parquet in S3, values untouched = dbt source `paysim.raw_transactions` (fraud_detection.bronze)
+fraud_detection.bronze          Unity Catalog Delta, values untouched = dbt source `paysim.raw_transactions`
         │  dbt staging/       stg_paysim__transactions: rename + cast only
         │  dbt intermediate/  int_transactions__enriched: time, business, DQ flags (nothing dropped)
-        ▼
+        ▼  (Databricks task `silver`: dbt build --select staging intermediate)
 fraud_detection.silver          Databricks Delta tables
         │  dbt marts/         fraud/*, data_quality/*: business aggregates
-        ▼
+        ▼  (Databricks task `gold`: dbt build --select marts)
 fraud_detection.gold            Databricks tables
 ```
 
@@ -34,52 +35,50 @@ Layer contracts and the gold table list are in [docs/backlog.md](docs/backlog.md
 | Area | Tools | Where in the repo |
 |---|---|---|
 | **Ingestion** | PySpark on Databricks (serverless): reads client Parquet, appends new `created_at` dates to bronze | `ingestion/bronze_databricks.py` |
-| | DuckDB + Polars: earlier local bronze loader and the data simulator | `ingestion/bronze.py`, `data_simulation/` |
+| | Polars: the data simulator | `data_simulation/` |
 | **Storage** | AWS S3: client deliveries and the lake | `utils/paths.py` |
 | **Table format** | Delta Lake (bronze, silver, gold) | `bronze_databricks.py`, `dbt_project.yml` |
 | | Iceberg: `table_format: iceberg` on the silver (intermediate) layer only | `dbt_pipeline/dbt_project.yml` |
 | **Transformation** | dbt + SQL on Databricks: staging, intermediate (silver), marts (gold), tests | `dbt_pipeline/` |
-| **Orchestration** | Apache Airflow DAG submitting Databricks runs (in progress) | `dags/etl_dag.py`, `docker-compose.yaml` |
+| **Orchestration** | Apache Airflow DAG (`@daily`) submitting one Databricks run: bronze → silver → gold | `dags/etl_dag.py`, `docker-compose.yaml` |
 | | GitHub Actions: daily data-delivery simulation (AWS OIDC) | `.github/workflows/` |
 | **ML** | scikit-learn model that labels simulated data | `ml/` |
 | **Tooling** | Git and GitHub, uv, pytest | `pyproject.toml` |
 
 > **Status notes**
-> - Airflow DAG: the `silver` and `gold` tasks currently run the bronze script. They are placeholders for dbt. No task order is set yet.
 > - Iceberg is set in config only. Confirm it builds on your Databricks workspace before listing it as proven.
-> - DuckDB is no longer used for bronze on the Databricks path. It is not used for querying silver or gold.
 
 ## Quick start
 
 Requires Python 3.14 and [uv](https://docs.astral.sh/uv/).
 
-1. Download the PaySim dataset (e.g. from Kaggle) and save it as `paysim_data/dataset.csv` (it is git-ignored).
-2. Install and run:
+1. Sync this repo to your Databricks workspace (Repos/Git folder).
+2. In `.env` set `DATABRICKS_WAREHOUSE_ID`; update the workspace paths in `dags/etl_dag.py` to your repo. Create the Airflow connection `databricks_default`.
+3. Start Airflow and trigger `etl_dag` (it also runs `@daily`):
 
 ```bash
-uv sync
-uv run python -m dbt_pipeline.run_all  # bronze to s3://<bucket>/dev/bronze, then dbt build (models + tests) on Databricks. dev only for now
-cd dbt_pipeline && uv run dbt build --select +marts.fraud  # dbt alone; `+` builds upstream too
+docker compose up -d   # Airflow UI on http://localhost:8080
 ```
 
-Run from the repo root: paths are relative to it. dbt uses the `fraud_pipeline` profile in `~/.dbt/profiles.yml` (Databricks, OAuth).
+To run dbt alone from your machine: `uv sync`, then `cd dbt_pipeline && uv run dbt build --select +marts.fraud` (`+` builds upstream too). dbt uses the `fraud_pipeline` profile in `~/.dbt/profiles.yml` (Databricks, OAuth).
 
 ## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `ingestion/bronze.py` | Ingestion (Python): source parquet → bronze, values untouched |
+| `ingestion/bronze_databricks.py` | Ingestion (PySpark on Databricks): client Parquet → Unity Catalog Delta bronze, values untouched |
+| `dags/etl_dag.py` | Airflow DAG: one Databricks run with tasks bronze → silver → gold |
 | `dbt_pipeline/` | dbt project root (`dbt_project.yml`; profile lives in `~/.dbt/profiles.yml`, target `dev` = Databricks catalog `fraud_detection`) |
 | `dbt_pipeline/models/` | `staging/` (1:1 rename/cast), `intermediate/` (silver), `marts/` (gold). Schemas `silver` and `gold` |
 | `dbt_pipeline/tests/` | Singular dbt tests: each returns failing rows. Generic tests live in the `_*.yml` next to models |
 | `dbt_pipeline/macros/`, `seeds/`, `analyses/` | dbt macros, static lookup CSVs, ad-hoc version-controlled queries |
-| `dbt_pipeline/run_all.py` | Orchestration: bronze → `dbt build`. Tables go live before their tests run (no write-audit-publish yet) |
 | `docs/business_questions.md` | Data facts, personas and the question catalogue |
 | `docs/backlog.md` | Epics, tasks and their "done when" criteria |
 | `docs/agile_process.md` | How this repo is developed (sprints, workflow, definition of done) |
 | `data_simulation/` | `source_faker.py`: simulates the client's deliveries, labelled by the trained model |
 | `ml/` | `features.py` (shared cleaning and features), `notebooks/` (EDA, model training), `models/` (trained `.joblib` files used by the simulator) |
-| `utils/` | `paths.py`, shared by ingestion, dbt runner and simulator |
+| `utils/` | `paths.py`, shared paths used by the simulator |
+| `archive_code/` | Retired code from the DuckDB/local era, kept for reference; not run |
 
 ## Design principles
 

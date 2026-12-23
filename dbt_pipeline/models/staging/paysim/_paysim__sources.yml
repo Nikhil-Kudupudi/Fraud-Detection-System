@@ -2,7 +2,7 @@ sources:
   - name: paysim
     database: fraud_detection
     schema: bronze
-    description: Bronze. Raw copy of the client's deliveries plus lineage columns, written by ingestion/bronze.py.
+    description: Bronze. Raw copy of the client's deliveries plus lineage columns, written by ingestion/bronze_databricks.py.
     tables:
       - name: raw_transactions
 

@@ -13,6 +13,7 @@ with (
     DAG(
         "etl_dag",
         default_args=default_args,
+        schedule="@daily",
         start_date=pendulum.datetime(2024, 6, 1, tz="UTC"),
         catchup=False,  # otherwise Airflow backfills one Databricks run per day since 2024-06-01
     ) as dag

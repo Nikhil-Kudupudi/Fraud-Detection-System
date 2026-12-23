@@ -25,7 +25,7 @@ new_rows_df = new_rows_df.withColumn("ingested_at", f.current_date())
 (
     new_rows_df.write
     .format("delta")
-    .partitionBy("ingested_at", "type", "isFraud")
+    .partitionBy("ingested_at")
     .mode("append")
     .saveAsTable(bronze_table)
 )
