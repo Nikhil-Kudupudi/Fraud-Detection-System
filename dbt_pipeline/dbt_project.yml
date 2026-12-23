@@ -2,6 +2,12 @@ name: fraud_pipeline
 version: "1.0"
 profile: fraud_pipeline
 
+# Run log for monitoring: one row per model/test per invocation (Databricks SQL dashboard + alert read it).
+on-run-end:
+  - "create schema if not exists {{ target.database }}.ops"
+  - "create table if not exists {{ target.database }}.ops.dbt_results (invocation_id string, airflow_run_id string, databricks_run_id string, node string, type string, status string, failures int, duration_s double, logged_at timestamp)"
+  - "{{ log_run_results(results) }}"
+
 # Medallion mapping: bronze = source (written by bronze.py), staging + intermediate = silver schema, marts = gold schema.
 models:
   fraud_pipeline:
