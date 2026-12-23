@@ -37,12 +37,19 @@ with (
                 },
             }
         ],
+        # Every run checks out main fresh: merged code is what runs, no manual pull in the workspace.
+        git_source={
+            "git_url": "https://github.com/Nikhil-Kudupudi/Fraud-Detection-System.git",
+            "git_provider": "gitHub",
+            "git_branch": "main",
+        },
         tasks=[
             {
                 "task_key": "bronze",
                 "environment_key": "default_python",
                 "spark_python_task": {
-                    "python_file": "/Users/nikhilkudupudi@gmail.com/Fraud-Detection-System/ingestion/bronze_databricks.py",
+                    "python_file": "ingestion/bronze_databricks.py",
+                    "source": "GIT",
                     "parameters": ["--airflow_run_id", AIRFLOW_RUN_ID, "--databricks_run_id", DATABRICKS_RUN_ID],
                 },
                 # Notice: NO 'new_cluster' or 'existing_cluster_id' needed!
@@ -52,7 +59,8 @@ with (
                 "environment_key": "default_python",
                 "depends_on": [{"task_key": "bronze"}],
                 "dbt_task": {
-                    "project_directory": "/Users/nikhilkudupudi@gmail.com/Fraud-Detection-System/dbt_pipeline",
+                    "project_directory": "dbt_pipeline",
+                    "source": "GIT",
                     "commands": [
                         "dbt deps",
                         f"dbt build --select staging intermediate --indirect-selection cautious {DBT_VARS}",
@@ -67,7 +75,8 @@ with (
                 "environment_key": "default_python",
                 "depends_on": [{"task_key": "silver"}],
                 "dbt_task": {
-                    "project_directory": "/Users/nikhilkudupudi@gmail.com/Fraud-Detection-System/dbt_pipeline",
+                    "project_directory": "dbt_pipeline",
+                    "source": "GIT",
                     "commands": [
                         "dbt deps",
                         f"dbt build --select marts {DBT_VARS}",
